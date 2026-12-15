@@ -256,33 +256,26 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button data-variant-id="variant_1" class="variant-tab-btn px-4 py-3 rounded-xl bg-[#c8232c] text-white font-bold text-sm shadow-sm transition text-left">
-            <div>Variant 1</div>
-            <div class="text-xs font-normal opacity-90"><span id="vcount-variant_1">16</span> Questions</div>
+            <div>Variant 1 (Version A + Version C)</div>
+            <div class="text-xs font-normal opacity-90"><span id="vcount-variant_1">98</span> Questions</div>
           </button>
           <button data-variant-id="variant_2" class="variant-tab-btn px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition text-left">
-            <div>Variant 2</div>
-            <div class="text-xs font-normal text-slate-500"><span id="vcount-variant_2">16</span> Questions</div>
+            <div>Variant 2 (Version A + Version D)</div>
+            <div class="text-xs font-normal text-slate-500"><span id="vcount-variant_2">98</span> Questions</div>
           </button>
         </div>
       </section>
 
-      <!-- Upload & Publish Card -->
+      <!-- Upload & Publish Bar -->
       <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
           <div>
             <h2 id="upload-variant-heading" class="text-lg font-bold text-slate-900">Upload Your Own SAT Test — Variant 1</h2>
-            <p class="text-sm text-slate-500">
-              Upload a CSV or JSON file, or add/edit questions below, then click <strong>Publish</strong>.
-            </p>
+            <p class="text-sm text-slate-500">Upload a CSV or JSON file, or edit questions directly below, then publish to all students.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="export-current-json-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition">
-              Export Variant (JSON)
-            </button>
-            <button id="publish-test-btn" class="px-5 py-2.5 rounded-xl bg-[#c8232c] hover:bg-[#a91c24] text-white font-bold text-xs sm:text-sm shadow-md transition">
-              Publish Variant 1 to Students
-            </button>
-          </div>
+          <button id="publish-test-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition">
+            Publish Variant 1 to Students
+          </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -290,35 +283,29 @@
           <div class="border-2 border-dashed border-slate-300 rounded-xl p-5 bg-slate-50 flex flex-col justify-between">
             <div>
               <h3 class="font-bold text-sm text-slate-800 mb-1">Import CSV or JSON File</h3>
-              <p class="text-xs text-slate-500 mb-3">
-                Prepare questions in Excel / Google Sheets (CSV) or JSON format and upload them here.
-              </p>
-              <input
-                id="test-file-upload"
-                type="file"
-                accept=".csv,.json"
-                class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-800 cursor-pointer"
-              />
+              <p class="text-xs text-slate-500 mb-3">Prepare your questions in Google Sheets / Excel (CSV) or JSON format.</p>
+              <input id="test-file-upload" type="file" accept=".csv,.json" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-800 cursor-pointer" />
             </div>
           </div>
 
-          <!-- Templates & Restore Box -->
+          <!-- Templates & Reset Box -->
           <div class="border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-between">
             <div>
-              <h3 class="font-bold text-sm text-slate-800 mb-1">Starter Templates</h3>
-              <p class="text-xs text-slate-500 mb-3">
-                Download a ready-made template to see the exact columns required for uploading your SAT test.
-              </p>
+              <h3 class="font-bold text-sm text-slate-800 mb-1">Templates & Backup</h3>
+              <p class="text-xs text-slate-500 mb-3">Download templates, export the active variant, or restore the embedded PDF exam.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button id="download-csv-template" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-                Download CSV Template
+                CSV Template
               </button>
               <button id="download-json-template" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-                Download JSON Template
+                JSON Template
+              </button>
+              <button id="export-current-json-btn" class="px-3.5 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold transition">
+                Export JSON
               </button>
               <button id="reset-sample-test-btn" class="px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
-                Restore Sample SAT
+                Restore PDF Exam
               </button>
             </div>
           </div>
@@ -330,16 +317,16 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div class="flex flex-wrap items-center gap-2">
             <button data-edit-mod="verbal1" class="editor-mod-tab px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
-              Verbal Mod 1 (<span id="count-verbal1">0</span>)
+              Verbal Mod 1 (<span id="count-verbal1">27</span>)
             </button>
             <button data-edit-mod="verbal2" class="editor-mod-tab px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold">
-              Verbal Mod 2 (<span id="count-verbal2">0</span>)
+              Verbal Mod 2 (<span id="count-verbal2">27</span>)
             </button>
             <button data-edit-mod="math1" class="editor-mod-tab px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold">
-              Math Mod 1 (<span id="count-math1">0</span>)
+              Math Mod 1 (<span id="count-math1">22</span>)
             </button>
             <button data-edit-mod="math2" class="editor-mod-tab px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold">
-              Math Mod 2 (<span id="count-math2">0</span>)
+              Math Mod 2 (<span id="count-math2">22</span>)
             </button>
           </div>
           <button id="add-question-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
@@ -352,7 +339,7 @@
     </main>
   </div>
 
-  <!-- ==================== ADMIN CONSOLE LOGIC ==================== -->
+  <!-- ==================== APPLICATION LOGIC & FIREBASE ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -366,7 +353,7 @@
       collection
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Connected to your live Firebase project (SAT Full Mock Test 2026)
+    // Your Firebase Project Configuration (SAT Full Mock Test 2026)
     const EXTERNAL_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDSbN7aH_ofG7iWNsrAD_g_7bdQG44KjEM",
       authDomain: "sat-full-mock-test-2026.firebaseapp.com",
@@ -377,107 +364,187 @@
       measurementId: "G-B97ETYXRGK"
     };
 
-    // ==================== 1. DEFAULT SAMPLE SAT TEST ====================
-    const DEFAULT_TEST = {
-      verbal1: [
-        {
-          prompt: "Although the chemist's initial hypothesis was met with skepticism, subsequent trials yielded _______ results that confirmed her predictions.",
-          choices: ["A) ambiguous", "B) corroborating", "C) negligible", "D) erratic"],
-          answer: "B"
-        },
-        {
-          prompt: "In 1928, Alexander Fleming noticed that a mold contaminating a Petri dish had killed the surrounding bacteria. This accidental observation led directly to the development of penicillin.\n\nWhich choice best states the main purpose of the text?",
-          choices: [
-            "A) To explain how a chance discovery led to a major medical breakthrough",
-            "B) To criticize poor laboratory hygiene in the early twentieth century",
-            "C) To compare penicillin with other modern antibiotics",
-            "D) To argue that planned experiments are rarely successful"
-          ],
-          answer: "A"
-        },
-        {
-          prompt: "Urban planners have found that planting native street trees not only reduces summer pavement temperatures _______ improves stormwater absorption during heavy rains.",
-          choices: ["A) and also", "B) but also", "C) yet also", "D) or also"],
-          answer: "B"
-        },
-        {
-          prompt: "The museum's new exhibit features ceramics from three distinct dynasties; _______, each gallery is organized chronologically to highlight stylistic shifts.",
-          choices: ["A) however", "B) nevertheless", "C) accordingly", "D) instead"],
-          answer: "C"
-        }
-      ],
-      verbal2: [
-        {
-          prompt: "Because the manuscript was written in a dialect that had fallen out of use centuries ago, historians found several passages _______ and debated their exact meaning.",
-          choices: ["A) transparent", "B) enigmatic", "C) redundant", "D) trivial"],
-          answer: "B"
-        },
-        {
-          prompt: "Researchers studying honeybee navigation observed that bees adjust their waggle dance angle as the sun moves across the sky. This suggests that bees possess an internal clock.\n\nWhich finding, if true, would most directly support the researchers' conclusion?",
-          choices: [
-            "A) Bees kept in a dark room for several hours still shift their dance angle to match the sun's current position.",
-            "B) Bees prefer flowers that bloom in the early morning.",
-            "C) Bees travel shorter distances on windy days.",
-            "D) Bees rely exclusively on scent to locate nectar."
-          ],
-          answer: "A"
-        },
-        {
-          prompt: "The committee reviewed all twelve proposals carefully, _______ only two met the strict sustainability guidelines.",
-          choices: ["A) finding that", "B) they found that", "C) found that", "D) to have found"],
-          answer: "A"
-        },
-        {
-          prompt: "While early silent films relied heavily on exaggerated gestures to convey emotion, the introduction of synchronized sound allowed actors to adopt a more _______ style of performance.",
-          choices: ["A) bombastic", "B) understated", "C) mechanical", "D) chaotic"],
-          answer: "B"
-        }
-      ],
-      math1: [
-        {
-          prompt: "If 3x + 7 = 22, what is the value of 6x - 5?",
-          choices: ["A) 15", "B) 20", "C) 25", "D) 30"],
-          answer: "C"
-        },
-        {
-          prompt: "A line in the xy-plane passes through the points (2, 5) and (6, 17). What is the slope of the line?",
-          choices: ["A) 2", "B) 3", "C) 4", "D) 6"],
-          answer: "B"
-        },
-        {
-          prompt: "The function f is defined by f(x) = x² - 4x + 7. What is the minimum value of f(x)?",
-          choices: ["A) 2", "B) 3", "C) 4", "D) 7"],
-          answer: "B"
-        },
-        {
-          prompt: "A store discounts a $120 jacket by 25%. What is the sale price of the jacket before tax?",
-          choices: ["A) $85", "B) $90", "C) $95", "D) $100"],
-          answer: "B"
-        }
-      ],
-      math2: [
-        {
-          prompt: "What is the positive solution to the equation x² - 5x - 14 = 0?",
-          choices: ["A) 2", "B) 5", "C) 7", "D) 14"],
-          answer: "C"
-        },
-        {
-          prompt: "In the xy-plane, the system of equations y = 2x + 1 and y = -x + 10 intersects at the point (a, b). What is the value of a + b?",
-          choices: ["A) 7", "B) 10", "C) 12", "D) 13"],
-          answer: "B"
-        },
-        {
-          prompt: "A circle in the xy-plane has the equation (x - 3)² + (y + 2)² = 25. What is the radius of the circle?",
-          choices: ["A) 3", "B) 5", "C) 10", "D) 25"],
-          answer: "B"
-        },
-        {
-          prompt: "If 2^(x + 1) = 32, what is the value of x?",
-          choices: ["A) 3", "B) 4", "C) 5", "D) 6"],
-          answer: "B"
-        }
-      ]
+    // ==================== 1. EMBEDDED SAT VARIANTS (FROM YOUR PDFS) ====================
+    const VERSION_A_VERBAL1 = [
+      { prompt: "Marine biologist Daniela Ortiz spent three summers documenting how octopuses in tidal pools respond to changes in water temperature. Her careful observations showed that the animals were remarkably _______: when pools warmed, they quickly shifted to hunting at night, when the water was cooler.\n\nWhich choice completes the text with the most logical and precise word or phrase?", choices: ["A) adaptable", "B) stubborn", "C) fragile", "D) aggressive"], answer: "A" },
+      { prompt: "Because the village sits in a narrow valley with only one road, news from the outside world tends to arrive _______; a letter mailed in March might not reach its recipient until late April.\n\nWhich choice completes the text with the most logical and precise word or phrase?", choices: ["A) eagerly", "B) repeatedly", "C) unexpectedly", "D) belatedly"], answer: "D" },
+      { prompt: "The author's tone in her memoir is notably _______: she describes years of hardship and loss plainly, without self-pity and without exaggeration.\n\nWhich choice completes the text with the most logical and precise word or phrase?", choices: ["A) effusive", "B) hostile", "C) restrained", "D) whimsical"], answer: "C" },
+      { prompt: "The committee's final report was careful to _______ the limitations of its own data, noting repeatedly that the survey had reached only residents who owned telephones.\n\nWhich choice completes the text with the most logical and precise word or phrase?", choices: ["A) conceal", "B) acknowledge", "C) celebrate", "D) dismiss"], answer: "B" },
+      { prompt: "In the early 1900s, many city dwellers believed that rooftop gardens were a luxury reserved for the wealthy. Today, however, community groups in crowded neighborhoods are converting unused rooftops into vegetable plots, giving residents fresh produce and a place to gather.\n\nWhich choice best states the main purpose of the text?", choices: ["A) To argue that rooftop gardens should be limited to wealthy neighborhoods", "B) To describe a change in how rooftop gardens are viewed and used", "C) To explain the steps involved in planting a vegetable garden", "D) To compare gardening practices in two different cities"], answer: "B" },
+      { prompt: "Researchers studying urban birds noticed that sparrows in a noisy train-station district sang at a higher pitch than sparrows in a quiet park. One possible explanation is that the higher pitch lets the birds' songs rise above the low rumble of traffic. The team tested this idea by playing recordings of traffic noise to the park sparrows and found that the birds raised their pitch within days.\n\nWhich choice best describes the function of the underlined sentence in the text as a whole?", underline: "One possible explanation is that the higher pitch lets the birds' songs rise above the low rumble of traffic.", choices: ["A) It contradicts the observation presented in the previous sentence.", "B) It summarizes the results of the experiment described later in the text.", "C) It offers a possible explanation for an observation, which the researchers then go on to test.", "D) It introduces a criticism of the way the researchers collected their data."], answer: "C" },
+      { prompt: "Text 1\nEconomist Lena Hartmann argues that remote work boosts productivity: employees waste less time commuting and face fewer interruptions, so they complete more work each day.\n\nText 2\nResearcher Omar Beaumont studied a software firm whose remote employees completed more routine tasks per day but reported that collaborating on difficult problems became harder. He suggests that productivity gains from remote work may depend on the kind of task being done.\n\nBased on the texts, how would Beaumont (Text 2) most likely respond to Hartmann's claim (Text 1)?", choices: ["A) By suggesting that her claim may be too general because the gains may not apply to every kind of task", "B) By agreeing that remote work improves productivity for all types of work", "C) By arguing that commuting time has no effect on how much work employees complete", "D) By claiming that remote employees are less productive than office employees overall"], answer: "A" },
+      { prompt: "Text 1\nA paleobotanist argues that a newly discovered fossil leaf shows the plant lived in a warm climate. The leaf's edges are smooth, she notes, and smooth edges are far more common among plants in warm regions today than among plants in cool regions.\n\nText 2\nA second researcher points out that leaf-edge shape also varies with factors such as water availability and the plant's habitat, so a fossil's smooth edges, taken alone, cannot establish what the temperature was.\n\nWhich choice best describes the relationship between the two texts?", choices: ["A) Text 2 provides additional evidence that supports the conclusion reached in Text 1.", "B) Text 2 accepts the conclusion of Text 1 but disputes the method used to date the fossil.", "C) Text 2 proposes an unrelated hypothesis about a different plant species.", "D) Text 2 questions whether the evidence used in Text 1 is sufficient to support its conclusion."], answer: "D" },
+      { prompt: "When engineers designed the first suspension bridges, they relied on iron chains to hold up the roadway. Later builders discovered that bundled steel wires could support far greater loads while weighing less. This breakthrough allowed bridges to span much wider rivers than earlier designs ever could.\n\nWhich choice best states the main idea of the text?", choices: ["A) Replacing iron chains with steel wires allowed suspension bridges to cross wider rivers.", "B) Iron chains were never used to support the roadway of a bridge.", "C) Steel wires are more expensive to produce than iron chains.", "D) Wide rivers are the most difficult obstacle for bridge builders."], answer: "A" },
+      { prompt: "Honeybees that find a rich patch of flowers return to the hive and perform a \"waggle dance\" on the honeycomb. The angle of the dance relative to vertical indicates the direction of the flowers in relation to the sun, while the length of the waggling run indicates how far away they are. Nearby bees watch the dance and then fly straight to the flowers, even though they have never been there.\n\nWhich choice best states the main idea of the text?", choices: ["A) Honeybees find flowers by navigating according to the position of the sun alone.", "B) Honeybees perform a dance on the honeycomb in order to cool the hive.", "C) Honeybees use a dance that communicates the direction and distance of food to other bees in the hive.", "D) Honeybees will fly only to flowers that they have visited before."], answer: "C" },
+      { prompt: "Urban planner Mei Tanaka has proposed that adding tree cover reduces summer temperatures in crowded neighborhoods. To test this proposal, a city measured afternoon street temperatures on blocks with different amounts of tree cover during a July heat wave.\n\nWhich finding, if true, would most directly support Tanaka's proposal?", choices: ["A) Blocks with more tree cover had a larger number of residents than blocks with little tree cover.", "B) The heat wave lasted longer than any other heat wave the city had recorded.", "C) Homes on blocks with more tree cover sold for higher prices than homes on other blocks.", "D) Blocks with more tree cover had lower average afternoon temperatures than blocks with little tree cover."], answer: "D" },
+      { prompt: "[Table: Books Borrowed & Percent Returned Late by Genre]\nA school librarian recorded how many books students borrowed in four genres over one semester and the percentage of each genre's books that were returned late. The librarian concluded that the more popular a genre was, the larger the share of its books that were returned late.\n\nWhich choice best describes data from the table that support the librarian's conclusion?", choices: ["A) Mystery was the second most borrowed genre but had the lowest percentage of books returned late.", "B) Fantasy, the most borrowed genre, had the highest percentage returned late, while biography, the least borrowed genre, had the lowest.", "C) Fantasy and mystery together accounted for more than 900 of the books borrowed during the semester.", "D) Biography was the least borrowed genre but had the highest percentage of books returned late."], answer: "B" },
+      { prompt: "[Graph: Average Monthly Rainfall in Port Calder]\nA hydrologist plotted the average monthly rainfall for the coastal town of Port Calder from January through June. She then summarized the pattern for a local newsletter.\n\nWhich choice most effectively uses data from the graph to complete the hydrologist's statement? \"Rainfall in Port Calder peaked in April at about 120 millimeters and then _______\"", choices: ["A) fell to about 60 millimeters in May and about 30 millimeters in June.", "B) stayed above 100 millimeters through June.", "C) rose to about 150 millimeters in May before falling in June.", "D) fell to about 90 millimeters in May and stayed there in June."], answer: "A" },
+      { prompt: "Biologist Tomás Ibarra studies a rare orchid found in pine forests. The orchid blooms in large numbers during the first two springs after a forest fire, but in forests that have not burned for decades it is almost never seen above ground. Ibarra notes that fire clears the thick layer of dead needles that normally covers the forest floor.\n\nWhich choice most logically completes the text? Ibarra's observations suggest that _______", choices: ["A) the orchid grows best where the layer of dead needles is thickest.", "B) fire destroys the orchid's bulbs, so the orchid cannot grow in burned forests.", "C) the orchid probably needs the open conditions that fire creates in order to flower.", "D) the orchid cannot survive in any forest that contains pine trees."], answer: "C" },
+      { prompt: "The botanical garden's newest exhibit features plants from three _______ Africa, Asia, and South America.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?", choices: ["A) continents;", "B) continents,", "C) continents", "D) continents:"], answer: "D" },
+      { prompt: "After the storm finally _______ volunteers walked the beach to collect the debris that had washed ashore.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?", choices: ["A) passed;", "B) passed,", "C) passed:", "D) passed"], answer: "B" },
+      { prompt: "Mei Lin, the architect who designed the library's glass _______ won a national award for her work.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?", choices: ["A) roof;", "B) roof:", "C) roof,", "D) roof"], answer: "C" },
+      { prompt: "The experiment failed _______ the team refused to abandon the project.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?", choices: ["A) twice, however,", "B) twice however", "C) twice: however,", "D) twice; however,"], answer: "D" },
+      { prompt: "The collection of ancient coins, discovered by farmers in 1952, _______ now displayed in the town museum.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?", choices: ["A) are", "B) is", "C) were", "D) being"], answer: "B" },
+      { prompt: "By the time the rescue team reached the summit, the climbers _______ in the cold for nearly six hours.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?", choices: ["A) had been waiting", "B) waited", "C) have waited", "D) are waiting"], answer: "A" },
+      { prompt: "Walking along the shoreline at dawn, _______\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?", choices: ["A) the sunrise looked spectacular to Marisol.", "B) a spectacular sunrise appeared in front of Marisol.", "C) Marisol thought the sunrise looked spectacular.", "D) the spectacular sunrise was what Marisol was thinking."], answer: "C" },
+      { prompt: "Maya practiced the violin for two hours every day for a full year. _______ she won first place at the regional competition.\n\nWhich choice completes the text with the most logical transition?", choices: ["A) For example,", "B) In contrast,", "C) Meanwhile,", "D) As a result,"], answer: "D" },
+      { prompt: "Most scientists agreed that the new alloy was strong enough to be used in bridge cables. _______ engineers hesitated to adopt it until it had been tested under extreme heat.\n\nWhich choice completes the text with the most logical transition?", choices: ["A) Still,", "B) Similarly,", "C) Therefore,", "D) For instance,"], answer: "A" },
+      { prompt: "Researchers have found that honeybees can detect the faint electric field that surrounds a flower. _______ the bees appear to use this signal to tell which flowers were recently visited and are likely to hold little nectar.\n\nWhich choice completes the text with the most logical transition?", choices: ["A) Nevertheless,", "B) Moreover,", "C) By contrast,", "D) Previously,"], answer: "B" },
+      { prompt: "While researching a local transportation program, a student has taken the following notes:\n• The city of Kestrel Bay launched a bike-share program in 2019.\n• The program began with 200 bikes at 20 stations.\n• By 2023, it had grown to 900 bikes at 85 stations.\n• Annual trips rose from 40,000 to 610,000 over the same period.\n\nThe student wants to emphasize how much the program has grown. Which choice most effectively uses relevant information from the notes to accomplish this goal?", choices: ["A) Kestrel Bay launched a bike-share program in 2019, beginning with 200 bikes.", "B) By 2023, the bike-share program in Kestrel Bay had 85 stations.", "C) Kestrel Bay's bike-share program has more bikes than it has stations.", "D) Kestrel Bay's bike-share program grew from 200 bikes at 20 stations in 2019 to 900 bikes at 85 stations by 2023, and annual trips rose from 40,000 to 610,000."], answer: "D" },
+      { prompt: "While drafting a program for a book festival, a student has taken the following notes:\n• Nadia Okafor is a nature writer and a former park ranger.\n• Her 2021 book, The Quiet Canopy, follows one year in a temperate rainforest.\n• The book combines field observations with personal essays.\n• It won a regional book award in 2022.\n\nThe student wants to introduce the author and her book to an audience unfamiliar with both. Which choice most effectively uses relevant information from the notes to accomplish this goal?", choices: ["A) The Quiet Canopy won a regional book award in 2022.", "B) Nadia Okafor, a nature writer and former park ranger, published The Quiet Canopy in 2021, a book that blends field observations with personal essays about a year in a temperate rainforest.", "C) Nadia Okafor, a former park ranger, has spent many years working outdoors.", "D) A temperate rainforest is the setting of a book that combines field observations with personal essays."], answer: "B" },
+      { prompt: "While preparing a report for a homeowners' association, a student has taken the following notes:\n• A builder tested two insulation materials: aerogel and fiberglass.\n• Thermal conductivity: aerogel, 0.015 W/m·K; fiberglass, 0.040 W/m·K.\n• Cost per square foot: aerogel, $12; fiberglass, $1.\n\nThe student wants to present a trade-off between the two materials. Which choice most effectively uses relevant information from the notes to accomplish this goal?", choices: ["A) Aerogel lets far less heat pass through than fiberglass does (0.015 versus 0.040 W/m·K), but it costs twelve times as much per square foot ($12 versus $1).", "B) Aerogel costs $12 per square foot, which is more than the $1 per square foot that fiberglass costs.", "C) Fiberglass is the better insulator because its thermal conductivity of 0.040 W/m·K is higher than that of aerogel.", "D) Both aerogel and fiberglass were tested by a builder, and each has a measurable thermal conductivity."], answer: "A" }
+    ];
+
+    const VERSION_A_MATH1 = [
+      { prompt: "If 4x + 3 = 27, what is the value of x?", choices: ["A) -6", "B) 6", "C) 24", "D) 96"], answer: "B" },
+      { type: "spr", prompt: "The function f is defined by f(x) = 5x - 3. What is the value of f(6)?", choices: [], answer: "27" },
+      { prompt: "In the xy-plane, a line passes through the points (1, 5) and (3, 11). Which equation defines the line?", choices: ["A) y = 2x + 3", "B) y = -3x + 2", "C) y = 3x - 2", "D) y = 3x + 2"], answer: "D" },
+      { prompt: "2x + 3y = 5\nx - 2y = 6\nThe solution to the given system of equations is (x, y). What is the value of x?", choices: ["A) -1", "B) -4", "C) 4", "D) 3"], answer: "C" },
+      { prompt: "A school has a budget of $1200 for a field trip. The bus rental costs $300, and each student ticket costs $45. What is the greatest number of student tickets the school can buy without going over its budget?", choices: ["A) 21", "B) 20", "C) 26", "D) 19"], answer: "B" },
+      { type: "spr", prompt: "A theater sold 200 tickets for a play. Adult tickets cost $12 each and student tickets cost $8 each, and the total ticket sales were $2000. How many adult tickets were sold?", choices: [], answer: "100" },
+      { type: "spr", prompt: "3x + 2y = 10\nkx + 4y = 15\nThe given system of equations has no solution. What is the value of k?", choices: [], answer: "6" },
+      { prompt: "Which of the following expressions is equivalent to (x + 3)(x - 2)?", choices: ["A) x² + 5x - 6", "B) x² + x + 6", "C) x² + x - 6", "D) x² - x - 6"], answer: "C" },
+      { prompt: "Which expression is equivalent to (2x³y)³, where x and y are positive?", choices: ["A) 6x⁹y³", "B) 8x⁶y⁴", "C) 8x⁹y³", "D) 8x⁹y"], answer: "C" },
+      { type: "spr", prompt: "What is the greater solution to the equation x² - 5x - 14 = 0?", choices: [], answer: "7" },
+      { prompt: "For x ≠ 4, which of the following is equivalent to (x² - 16) / (x - 4)?", choices: ["A) x + 4", "B) x - 4", "C) x + 16", "D) x - 16"], answer: "A" },
+      { prompt: "What is the solution to the equation √(x + 11) = x - 1?", choices: ["A) -2", "B) -2 and 5", "C) 1", "D) 5"], answer: "D" },
+      { type: "spr", prompt: "An investment of $2000 earns 10% interest compounded annually. If no money is added or withdrawn, what will be the value of the investment, in dollars, after 2 years?", choices: [], answer: "2420" },
+      { prompt: "y = x² - 4x + 7\ny = 2x - 2\nHow many solutions does the given system of equations have?", choices: ["A) Zero", "B) Exactly two", "C) Exactly one", "D) Infinitely many"], answer: "C" },
+      { prompt: "A paint mixture is made with red paint and white paint in a ratio of 3 to 2, by volume. How many liters of red paint are needed to make 40 liters of the mixture?", choices: ["A) 24", "B) 16", "C) 60", "D) 37"], answer: "A" },
+      { type: "spr", prompt: "A store sold 40 bicycles in March and 52 bicycles in April. By what percent did the number of bicycles sold increase from March to April?", choices: [], answer: "30" },
+      { prompt: "The scatterplot shows the value, in dollars, of a collectible card at different times, in months, after it was first sold. The line of best fit shown has the equation y = 5x + 10. What is the predicted value after 15 months?", choices: ["A) 75", "B) 85", "C) 1", "D) 90"], answer: "B" },
+      { prompt: "The table shows the results of a survey that asked 200 students how they usually travel to school. If one of the Grade 10 students is selected at random, what is the probability that the student usually rides a bicycle?", choices: ["A) 35/200", "B) 60/200", "C) 35/100", "D) 35/60"], answer: "C" },
+      { prompt: "A right circular cylinder has a radius of 3 centimeters and a height of 7 centimeters. What is the volume of the cylinder, in cubic centimeters?", choices: ["A) 42π", "B) 21π", "C) 66π", "D) 63π"], answer: "D" },
+      { prompt: "In triangle ABC, DE || BC, AD = 4, DB = 6, and DE = 6. What is the length of segment BC?", choices: ["A) 15", "B) 9", "C) 12", "D) 16"], answer: "A" },
+      { prompt: "In right triangle ABC, angle C = 90° and sin(A) = 8/17. What is the value of cos(B)?", choices: ["A) 15/17", "B) 8/15", "C) 8/17", "D) 17/8"], answer: "C" },
+      { prompt: "The equation of a circle in the xy-plane is x² + y² + 6x - 4y = 12. What is the radius of the circle?", choices: ["A) 25", "B) 5", "C) 12", "D) 13"], answer: "B" }
+    ];
+
+    const VERSION_C_VERBAL2 = [
+      { prompt: "The senator's speech was widely regarded as _______: although it contained no new proposals, it reassured colleagues who had feared a confrontation.", choices: ["A) provocative", "B) belligerent", "C) conciliatory", "D) tedious"], answer: "C" },
+      { prompt: "Because the manuscript survives only in fragments, scholars must be _______ about drawing conclusions regarding its author's intentions, since any reconstruction rests partly on conjecture.", choices: ["A) cavalier", "B) indifferent", "C) dogmatic", "D) circumspect"], answer: "D" },
+      { prompt: "The botanist's reputation rests not on a single dramatic finding but on decades of _______ work that gradually reshaped how researchers classify mosses.", choices: ["A) sporadic", "B) assiduous", "C) ostentatious", "D) tentative"], answer: "B" },
+      { prompt: "Although the mayor's remarks were _______, avoiding any mention of the stadium by name, no one in the room doubted which project he meant.", choices: ["A) oblique", "B) candid", "C) emphatic", "D) tentative"], answer: "A" },
+      { prompt: "Ecologists long believed that fire was uniformly destructive to forests. This view began to change in the 1960s, when researchers documented that some pine species depend on periodic fires to release their seeds. Today, many forest managers deliberately set small, controlled burns to mimic natural fire cycles. (Overall structure)", choices: ["A) It presents a theory and then describes an experiment that disproves it.", "B) It traces how a belief held by experts changed in response to new findings and then influenced practice.", "C) It describes a debate between two groups of researchers and declares a winner.", "D) It outlines a procedure that forest managers must follow in a fixed order."], answer: "B" },
+      { prompt: "Historians often describe the Silk Road as a single highway linking China to the Mediterranean. This image is misleading... (Main purpose)", choices: ["A) To explain why silk was more valuable than other goods carried along the Silk Road", "B) To trace the route that a single bolt of silk followed from China to the Mediterranean", "C) To argue that merchants on the Silk Road were treated unfairly by the buyers they served", "D) To challenge a common image of the Silk Road and replace it with a more accurate description"], answer: "D" },
+      { prompt: "Text 1 (Tanaka: comets) vs Text 2 (Brandt: dust cloud). How would Brandt characterize Tanaka's proposal?", choices: ["A) As plausible but impossible to test with current instruments", "B) As supported by the same evidence that supports a dust cloud", "C) As inconsistent with the pattern of dimming that astronomers have observed", "D) As too similar to his own hypothesis to be worth investigating"], answer: "C" },
+      { prompt: "Text 1 (Bronze Age drought) vs Text 2 (drought + trade networks). Relationship between texts?", choices: ["A) Text 2 treats the factor emphasized in Text 1 as one contributor to the collapse rather than a sufficient explanation.", "B) Text 2 denies that the drought described in Text 1 took place.", "C) Text 2 offers evidence that the drought was more severe than Text 1 claims.", "D) Text 2 argues that trade networks mattered only in regions that the drought did not reach."], answer: "A" },
+      { prompt: "Roman-era lead tablets inscribed with requests asking gods to punish thieves. (Main idea)", choices: ["A) Lead tablets were the most common form of legal document in Roman-era communities.", "B) Thieves in Roman-era communities most often stole cloaks and tools.", "C) Roman-era courts punished thieves more severely than the gods were believed to.", "D) Inscribed tablets suggest that some ordinary people sought divine help to resolve disputes when courts were not a practical option."], answer: "D" },
+      { prompt: "Conservation biologists: hotspots vs spreading efforts across regions. (Main idea)", choices: ["A) Because hotspots protect more species per dollar, conservation funding should be directed to them exclusively.", "B) A study of reserves indicates that each approach has an advantage and a drawback, which leads the authors to recommend combining them.", "C) Disease outbreaks are the leading cause of species loss in protected reserves.", "D) Conservation biologists have reached agreement about how best to protect unique species."], answer: "B" },
+      { prompt: "Archaeologist Nkechi Obi argues Kuwa was abandoned due to prolonged drought rather than conflict. Which finding supports Obi?", choices: ["A) Lake sediments near Kuwa show a sustained decline in rainfall in the decades before the village was abandoned, and the village's buildings show no signs of burning or battle damage.", "B) Kuwa's defensive walls were rebuilt several times while the village was occupied.", "C) Villagers at Kuwa traded goods regularly with people from neighboring villages.", "D) Kuwa had a larger population than any of the neighboring villages."], answer: "A" },
+      { prompt: "Table: Solar vs Wind cost ($ per kWh) 2014–2022. Support student's claim that the gap narrowed sharply.", choices: ["A) Solar cost fell from $0.12 per kilowatt-hour in 2014 to $0.05 per kilowatt-hour in 2022.", "B) In 2022, wind power cost more per kilowatt-hour than solar power did.", "C) In 2014, solar cost $0.19 more per kilowatt-hour than wind did, but by 2022 the difference was only $0.01.", "D) Between 2018 and 2022, the cost of both solar and wind fell by exactly half."], answer: "C" },
+      { prompt: "Graph: Water Level in Reservoirs A and B (2016–2023). Reservoir B first exceeded Reservoir A in _______", choices: ["A) 2019, and by 2023 it was 27 percentage points higher.", "B) 2020, and by 2023 it was 17 percentage points higher.", "C) 2020, and by 2023 it was 27 percentage points higher.", "D) 2021, and by 2023 it was 22 percentage points higher."], answer: "C" },
+      { prompt: "Finches moved between islands: adults kept deep beaks, chicks developed slender beaks. Suggests beak shape is influenced by _______", choices: ["A) the beak shape of a bird's parents alone, regardless of where the bird is raised.", "B) the food available while the birds are growing, rather than solely by the beak shape of their parents.", "C) the age at which a bird first leaves the nest and moves to another island.", "D) the amount of competition a bird faces from other species."], answer: "B" },
+      { prompt: "The museum's collection includes artifacts from the Roman _______ which were discovered during the construction of a subway line.", choices: ["A) Empire;", "B) Empire:", "C) Empire", "D) Empire,"], answer: "D" },
+      { prompt: "The starter kit _______ a compass, a map, and a whistle.", choices: ["A) includes", "B) includes:", "C) includes;", "D) includes,"], answer: "A" },
+      { prompt: "Because the glacier's retreat exposes land that has been frozen for thousands of _______ researchers are racing to document the plants and microbes that emerge.", choices: ["A) years;", "B) years,", "C) years:", "D) years"], answer: "B" },
+      { prompt: "The program has trained teachers in Tucson, Arizona; Albuquerque, New _______ and El Paso, Texas.", choices: ["A) Mexico,", "B) Mexico:", "C) Mexico", "D) Mexico;"], answer: "D" },
+      { prompt: "Neither the coach nor the players _______ ready when the bus arrived.", choices: ["A) was", "B) is", "C) were", "D) has been"], answer: "C" },
+      { prompt: "The researchers, having analyzed data from more than 10,000 patients, _______ that the treatment's benefits had been overstated.", choices: ["A) concluded", "B) concluding", "C) to conclude", "D) having concluded"], answer: "A" },
+      { prompt: "By the time Dr. Chen published her results in 2019, other laboratories _______ similar experiments for years, but none had achieved the same precision.", choices: ["A) have been conducting", "B) would conduct", "C) are conducting", "D) had been conducting"], answer: "D" },
+      { prompt: "The study's authors found a strong correlation between sleep and test scores. _______ they cautioned that correlation does not prove that one causes the other.", choices: ["A) Still,", "B) Therefore,", "C) For example,", "D) Similarly,"], answer: "A" },
+      { prompt: "The new bridge cut the average commute by ten minutes. _______ some residents argue that its cost, more than three times the original estimate, was not justified.", choices: ["A) Moreover,", "B) Therefore,", "C) Even so,", "D) Similarly,"], answer: "C" },
+      { prompt: "Ancient Egyptians are often credited with inventing paper. _______ papyrus was made by pressing strips of reed together rather than by pulping fibers, the process that defines true paper.", choices: ["A) Likewise,", "B) Strictly speaking,", "C) As a result,", "D) For instance,"], answer: "B" },
+      { prompt: "Coastal protection notes: present dune-grass approach as an alternative to seawalls.", choices: ["A) Towns along Marlow Bay lose roughly a meter of shoreline each year, and concrete seawalls protect the land behind them.", "B) In 2019, the town of Pell planted dune grass along 3 kilometers of its coastline.", "C) Because seawalls increase erosion on neighboring beaches, towns along Marlow Bay should stop building them.", "D) Unlike concrete seawalls, which can worsen erosion on neighboring beaches, the dune grass that Pell planted in 2019 has trapped sand and raised the dunes by about 0.6 meter."], answer: "D" },
+      { prompt: "Museum flyer notes: introduce Stories in Stone, emphasizing both subject and hands-on feature.", choices: ["A) Stories in Stone opens at the Hartwell Museum on June 1 and includes 120 artifacts on loan from museums in Pakistan and India.", "B) Visitors to the Hartwell Museum can carve a replica seal from soft soapstone.", "C) Stories in Stone, opening June 1 at the Hartwell Museum, explores how ancient carvers in the Indus Valley made stamp seals and invites visitors to carve a replica of their own from soft soapstone.", "D) Stories in Stone explores how ancient carvers in the Indus Valley made stamp seals."], answer: "C" },
+      { prompt: "Health newsletter notes: present walking study finding while acknowledging age-range limit.", choices: ["A) Adults aged 40 to 55 who walked 30 minutes a day reported better sleep than a control group did, though the 2021 study did not include people younger or older than that range.", "B) A 2021 study of 500 adults found that walking 30 minutes a day improves sleep for adults of all ages.", "C) The 2021 study did not include adults younger than 40 or older than 55.", "D) A 2021 study followed 500 adults for two years to see whether a daily walking program improved sleep quality."], answer: "A" }
+    ];
+
+    const VERSION_C_MATH2 = [
+      { prompt: "If 4x + 3 = 19, what is the value of 12x + 9?", choices: ["A) 19", "B) 48", "C) 60", "D) 57"], answer: "D" },
+      { type: "spr", prompt: "2x + 5y = 7; 6x + 15y = k (infinitely many solutions). What is k?", choices: [], answer: "21" },
+      { prompt: "Company A ($60 + $15/hr) vs Company B ($24 + $21/hr). Same total charge at how many hours?", choices: ["A) 1", "B) 6", "C) 36", "D) 9"], answer: "B" },
+      { prompt: "y > 3x - 2 and y < 10. Which ordered pair is a solution?", choices: ["A) (1, 1)", "B) (4, 11)", "C) (2, 5)", "D) (0, -3)"], answer: "C" },
+      { prompt: "5x - 2y = 26; 3x + 4y = 0. What is x + y?", choices: ["A) 4", "B) -3", "C) 7", "D) 1"], answer: "D" },
+      { prompt: "At most 60 lbs: small box 3 lbs (x), large box 5 lbs (y). Inequality?", choices: ["A) 3x + 5y ≤ 60", "B) 3x + 5y ≥ 60", "C) 5x + 3y ≤ 60", "D) 3x + 5y < 60"], answer: "A" },
+      { type: "spr", prompt: "300 tickets sold: adult $15, student $9, total $3300. How many adult tickets?", choices: [], answer: "100" },
+      { prompt: "Which is equivalent to x² + 8x + 3?", choices: ["A) (x + 8)² - 13", "B) (x + 4)² - 13", "C) (x + 4)² + 3", "D) (x - 4)² - 13"], answer: "B" },
+      { prompt: "Solution to √(x + 10) = x - 2?", choices: ["A) 6", "B) -1", "C) -1 and 6", "D) 2"], answer: "A" },
+      { prompt: "y = 2x² - 5x + 4; y = x - 1. How many solutions?", choices: ["A) Exactly one", "B) Exactly two", "C) Infinitely many", "D) Zero"], answer: "D" },
+      { prompt: "f has minimum at (2, -3); g(x) = f(x + 4) - 5. Minimum of g?", choices: ["A) (6, -8)", "B) (-2, 2)", "C) (-2, -8)", "D) (6, 2)"], answer: "C" },
+      { prompt: "80 bacteria, doubles every 5 days. Model N(t)?", choices: ["A) N(t) = 80(2)^(5t)", "B) N(t) = 80(2)^(t/5)", "C) N(t) = 80(2^t / 5)", "D) N(t) = 80(5)^(t/2)"], answer: "B" },
+      { type: "spr", prompt: "y = x² + 15; y = 8x + 3. Greater value of x?", choices: [], answer: "6" },
+      { type: "spr", prompt: "f(x) = -2x + 5, g(x) = x² + 3. Value of f(g(4))?", choices: [], answer: "-33" },
+      { prompt: "Jacket price +20%, then -25%. Final vs original?", choices: ["A) 10% lower than the original price", "B) 5% lower than the original price", "C) 45% higher than the original price", "D) 5% higher than the original price"], answer: "A" },
+      { prompt: "Data set A {2,4,6,8,10} vs B {5,5,6,7,7}. Standard deviation comparison?", choices: ["A) Data set B has the larger standard deviation.", "B) Data set A has the larger standard deviation.", "C) The two data sets have the same standard deviation because they have the same mean.", "D) The data sets have different standard deviations only if their medians differ."], answer: "B" },
+      { type: "spr", prompt: "Survey table: probability a walker is in Grade 9?", choices: [], answer: "6/25, 0.24" },
+      { prompt: "Observational study of breakfast and BMI (2,000 adults). Best supported conclusion?", choices: ["A) Eating breakfast daily is associated with a lower body mass index among these adults, but the study does not show it is the cause.", "B) Eating breakfast every day causes adults to have a lower body mass index.", "C) Skipping breakfast causes adults to gain weight.", "D) Adults with a lower body mass index are more likely to wake up early."], answer: "A" },
+      { prompt: "Rectangle (8 x 5) with semicircle on top. Total area?", choices: ["A) 40 + 16π", "B) 40 + 32π", "C) 40 + 8π", "D) 40 + 4π"], answer: "C" },
+      { type: "spr", prompt: "Triangle ABC, DE || BC, AD = 2, DB = 5, DE = 4. Length of BC?", choices: [], answer: "14" },
+      { prompt: "Circle x² + y² - 8x + 10y = -5. Center coordinates?", choices: ["A) (-4, 5)", "B) (-8, 10)", "C) (4, -5)", "D) (-5, 4)"], answer: "C" },
+      { prompt: "Circle radius 12 cm, sector central angle 150°. Sector area?", choices: ["A) 10π", "B) 60π", "C) 144π", "D) 120π"], answer: "B" }
+    ];
+
+    const VERSION_D_VERBAL2 = [
+      { prompt: "Critics' reaction to the debut novel was _______: most praised its vividly drawn mountain setting, but many faulted its slow, meandering plot.", choices: ["A) effusive", "B) dismissive", "C) indifferent", "D) ambivalent"], answer: "D" },
+      { prompt: "Far from being _______, the ecologist's late-career turn to studying soil fungi grew directly out of questions raised by her earlier work on tree roots.", choices: ["A) deliberate", "B) capricious", "C) methodical", "D) lucrative"], answer: "B" },
+      { prompt: "The town archive's catalog is notoriously _______: entries for a single document often appear under different titles, dates, and even authors.", choices: ["A) exhaustive", "B) rigorous", "C) haphazard", "D) concise"], answer: "C" },
+      { prompt: "Although the diplomat's statement lasted less than a minute, its consequences were anything but _______; within days, three governments had revised their trade policies in response.", choices: ["A) negligible", "B) profound", "C) deliberate", "D) ambiguous"], answer: "A" },
+      { prompt: "Mary Shelley's Frankenstein: common reading vs letters & alternative interpretation. (Overall structure)", choices: ["A) It summarizes the plot of a novel and then explains why the novel was popular when it was first published.", "B) It presents a common reading of a novel, offers evidence that complicates that reading, and then describes an alternative interpretation.", "C) It compares two novels and argues that one offers a more accurate view of science than the other.", "D) It describes an author's scientific experiments and explains how they led her to write a novel."], answer: "B" },
+      { prompt: "Octopuses camouflage despite appearing colorblind. (Function of underlined sentence)", choices: ["A) It presents a puzzle that the proposal in the final sentence attempts to resolve.", "B) It provides evidence that confirms the proposal described in the final sentence.", "C) It explains how octopuses are able to change color so quickly.", "D) It contradicts the claim in the first sentence that octopuses blend into their surroundings."], answer: "A" },
+      { prompt: "Text 1 (Varga: 4-day workweek trial) vs Text 2 (Haddad: volunteered companies). Response?", choices: ["A) By arguing that the companies in the trial actually produced less than before", "B) By claiming that a four-day workweek lowers employee satisfaction", "C) By questioning whether the trial's results apply beyond the companies that chose to participate", "D) By agreeing that the trial shows the four-day week would work for all companies"], answer: "C" },
+      { prompt: "Text 1 (children imitate grammar) vs Text 2 (Whitfield: 'goed'/'mouses' errors). Response?", choices: ["A) She would agree with it but argue that imitation begins earlier than linguists had assumed.", "B) She would argue that children learn vocabulary by imitation but learn pronunciation by forming rules.", "C) She would claim that adults often make the same errors that children produce.", "D) She would argue that it cannot explain errors that reveal children forming rules rather than copying what they hear."], answer: "D" },
+      { prompt: "Medellín cable cars built to shorten commutes also linked to lower crime. (Main idea)", choices: ["A) Medellín built its cable cars mainly to reduce crime in hillside neighborhoods.", "B) Crime fell by the same amount in every Medellín neighborhood after the cable cars opened.", "C) Commutes in Medellín's hillside neighborhoods became longer after the cable cars were built.", "D) Cable cars built in Medellín to shorten commutes may also have helped reduce crime in nearby neighborhoods."], answer: "D" },
+      { prompt: "Ruth Callan on Industrial Revolution: high British wages and cheap coal. (Main idea)", choices: ["A) The steam engine was invented in Britain because British engineers were better trained than engineers elsewhere.", "B) A historian argues that local costs of labor and fuel, not merely the existence of new inventions, explain why industrial machines were widely adopted in Britain.", "C) Industrial machines were adopted most quickly in regions where labor was cheap and fuel was expensive.", "D) Historians now agree that inventions played no part in the Industrial Revolution."], answer: "B" },
+      { prompt: "Ana Ruiz hypothesizes desert lizards warm up by darkening skin. Strongest support?", choices: ["A) Lizards that were prevented from changing color warmed more slowly on cool mornings than lizards that could change color, even though both groups spent the same amount of time in the sun.", "B) The lizards are darkest during the hottest part of the afternoon.", "C) Lizards of this species spend more time in the shade than most other desert lizards do.", "D) Some individual lizards of the species are darker than others regardless of the temperature."], answer: "A" },
+      { prompt: "Table: City A vs City B library visits (2019–2023). Support claim about percentage growth.", choices: ["A) Visits in City B rose from 30,000 to 45,000, while visits in City A fell from 92,400 to 84,000.", "B) In 2023, City A's libraries had 92,400 visits, more than twice as many as City B's libraries had.", "C) Visits in City A rose from 84,000 to 92,400, an increase of 10%, while visits in City B rose from 30,000 to 45,000, an increase of 50%.", "D) Visits in both cities increased by the same amount, 15,000, from 2019 to 2023."], answer: "C" },
+      { prompt: "Graph: Larkfield Bus vs Bicycle commuters (2015–2022). Support planner's claim after 2018.", choices: ["A) From 2015 to 2018, the share of commuters who rode the bus fell from 34% to 30%.", "B) From 2018 to 2022, the share of commuters who cycled rose from 16% to 27%, while the share who rode the bus fell from 30% to 23%.", "C) In 2022, 23% of commuters rode the bus and 27% cycled.", "D) From 2018 to 2022, the share of commuters who cycled rose from 16% to 27%, while the share who rode the bus rose from 23% to 30%."], answer: "B" },
+      { prompt: "Caffeinated nectar helps bees remember flower scent, though producing caffeine costs energy. Suggests _______", choices: ["A) plants that produce caffeine grow faster than plants that do not.", "B) honeybees are unable to locate flowers whose nectar contains no caffeine.", "C) for these plants, the benefit of repeated visits by pollinators may outweigh the energy cost of producing caffeine.", "D) caffeine harms honeybees when they consume it in large amounts."], answer: "C" },
+      { prompt: "Ruth Asawa, best known for her hanging sculptures of looped _______ also designed several public fountains in San Francisco.", choices: ["A) wire,", "B) wire;", "C) wire:", "D) wire"], answer: "A" },
+      { prompt: "Coral reefs cover less than 1 percent of the ocean _______ they support roughly a quarter of all known marine species.", choices: ["A) floor, however,", "B) floor however,", "C) floor; and", "D) floor, yet"], answer: "D" },
+      { prompt: "The expedition's success depended on one piece of equipment more than any _______ a satellite phone that allowed the team to request supplies.", choices: ["A) other;", "B) other", "C) other and", "D) other:"], answer: "D" },
+      { prompt: "In 1928, Alexander Fleming noticed that a mold had killed the bacteria in one of his culture _______ more than a decade later, other scientists turned his observation into a usable drug.", choices: ["A) dishes;", "B) dishes,", "C) dishes", "D) dishes, which"], answer: "A" },
+      { prompt: "The collection of letters written by the poet's two sisters _______ new light on her early years.", choices: ["A) were shedding", "B) sheds", "C) have shed", "D) are shedding"], answer: "B" },
+      { prompt: "When the two rival laboratories finally compared their data, each discovered that _______ own measurements had contained a small but systematic error.", choices: ["A) their", "B) it's", "C) its", "D) they're"], answer: "C" },
+      { prompt: "Having spent three years cataloging the island's birds, _______", choices: ["A) the ornithologist published a field guide that is still in use today.", "B) a field guide was published by the ornithologist that is still in use today.", "C) the island's birds were described in a field guide that is still in use today.", "D) the ornithologist's field guide is still in use today."], answer: "A" },
+      { prompt: "Most bats use echolocation. _______ large fruit bats of the genus Pteropus rely mainly on eyesight and smell.", choices: ["A) Similarly,", "B) By contrast,", "C) For this reason,", "D) In addition,"], answer: "B" },
+      { prompt: "New York celebrated the 1858 transatlantic cable. _______ the cable worked for only about three weeks before failing.", choices: ["A) Indeed,", "B) Accordingly,", "C) Specifically,", "D) Yet"], answer: "D" },
+      { prompt: "Planners expected widening the highway would ease congestion. _______ within five years, traffic was heavier than before.", choices: ["A) Likewise,", "B) Thus,", "C) Instead,", "D) In other words,"], answer: "C" },
+      { prompt: "Karikó & Weissman 2005 mRNA discovery notes: explain significance.", choices: ["A) By showing in 2005 that modifying one of mRNA's building blocks prevented harmful immune reactions, Karikó and Weissman helped make mRNA vaccines possible.", "B) Karikó and Weissman shared the 2023 Nobel Prize in Physiology or Medicine.", "C) Biochemist Katalin Karikó spent decades studying messenger RNA (mRNA).", "D) Early mRNA treatments caused harmful immune reactions in laboratory animals, a problem that Karikó studied for decades."], answer: "A" },
+      { prompt: "West African music notes: emphasize similarity between kora and ngoni.", choices: ["A) The kora has 21 strings, while the ngoni has fewer.", "B) Like the kora, the ngoni has a body covered with animal skin and is traditionally played by griots.", "C) The kora is a harp-lute with 21 strings.", "D) Griots are hereditary musicians and storytellers."], answer: "B" },
+      { prompt: "Astronomy notes: explain how astronomers identify gases in distant planet atmospheres.", choices: ["A) Astronomers want to know which gases are present in the atmospheres of planets orbiting distant stars.", "B) When a planet passes in front of its star, some of the starlight passes through the planet's atmosphere.", "C) Each gas absorbs specific wavelengths of light, and astronomers study planets that orbit distant stars.", "D) When a planet passes in front of its star, gases in the planet's atmosphere absorb specific wavelengths of starlight, so astronomers can identify those gases by measuring which wavelengths are missing."], answer: "D" }
+    ];
+
+    const VERSION_D_MATH2 = [
+      { prompt: "If 3x + 7 = 22, what is the value of 12x + 28?", choices: ["A) 88", "B) 22", "C) 60", "D) 95"], answer: "A" },
+      { type: "spr", prompt: "3x - 4y = 5; 12x - 16y = k (infinitely many solutions). What is k?", choices: [], answer: "20" },
+      { prompt: "Company A ($75 + $12/hr) vs Company B ($35 + $20/hr). Same total charge at how many hours?", choices: ["A) 1", "B) 40", "C) 5", "D) 8"], answer: "C" },
+      { prompt: "y > 2x + 3 and y < 12. Which ordered pair is a solution?", choices: ["A) (3, 8)", "B) (0, 2)", "C) (4, 13)", "D) (1, 6)"], answer: "D" },
+      { prompt: "3x + 2y = 8; 5x + 3y = 11. What is x + y?", choices: ["A) -2", "B) 7", "C) -9", "D) 5"], answer: "D" },
+      { prompt: "At most 100 lbs: small box 4 lbs (x), large box 9 lbs (y). Inequality?", choices: ["A) 4x + 9y ≤ 100", "B) 4x + 9y ≥ 100", "C) 9x + 4y ≤ 100", "D) 4x + 9y < 100"], answer: "A" },
+      { type: "spr", prompt: "250 tickets sold: adult $18, student $11, total $3590. How many adult tickets?", choices: [], answer: "120" },
+      { prompt: "Which is equivalent to x² + 12x + 5?", choices: ["A) (x + 12)² - 31", "B) (x + 6)² - 31", "C) (x + 6)² + 5", "D) (x - 6)² - 31"], answer: "B" },
+      { prompt: "Solution to √(x + 16) = x - 4?", choices: ["A) 0", "B) 9", "C) 0 and 9", "D) 4"], answer: "B" },
+      { prompt: "y = 2x² - 3x + 7; y = 5x - 1. How many solutions?", choices: ["A) Zero", "B) Exactly two", "C) Exactly one", "D) Infinitely many"], answer: "C" },
+      { prompt: "f has minimum at (3, 2); g(x) = f(x - 5) - 6. Minimum of g?", choices: ["A) (8, -4)", "B) (-2, -4)", "C) (8, 8)", "D) (-2, 8)"], answer: "A" },
+      { prompt: "120 bacteria, doubles every 8 hours. Model N(t)?", choices: ["A) N(t) = 120(2)^(8t)", "B) N(t) = 120(2^t / 8)", "C) N(t) = 120(8)^(t/2)", "D) N(t) = 120(2)^(t/8)"], answer: "D" },
+      { type: "spr", prompt: "y = x² + 30; y = 12x + 3. Greater value of x?", choices: [], answer: "9" },
+      { type: "spr", prompt: "f(x) = -3x + 4, g(x) = x² - 6. Value of f(g(5))?", choices: [], answer: "-53" },
+      { prompt: "Jacket price +30%, then -30%. Final vs original?", choices: ["A) 9% lower than the original price", "B) the same as the original price", "C) 60% higher than the original price", "D) 4% lower than the original price"], answer: "A" },
+      { prompt: "Data set A {1,5,9,13,17} vs B {7,8,9,10,11}. Standard deviation comparison?", choices: ["A) Data set B has the larger standard deviation.", "B) The two data sets have the same standard deviation because they have the same mean.", "C) Data set A has the larger standard deviation.", "D) The data sets have different standard deviations only if their medians differ."], answer: "C" },
+      { type: "spr", prompt: "Survey table: probability a cyclist is in Grade 10?", choices: [], answer: "3/4, 0.75" },
+      { prompt: "Random survey of 80 out of 1,200 students: 64% want later start time. Best supported conclusion?", choices: ["A) A later start time would cause students at the school to earn higher grades.", "B) It is reasonable to estimate that most students at the school want a later start time.", "C) Most students at every school in the state want a later start time.", "D) Exactly 64% of the 1,200 students at the school want a later start time."], answer: "B" },
+      { prompt: "Rectangle (16 x 5) with semicircle on top. Total area?", choices: ["A) 80 + 64π", "B) 80 + 128π", "C) 80 + 32π", "D) 80 + 8π"], answer: "C" },
+      { type: "spr", prompt: "Triangle ABC, DE || BC, AD = 3, DB = 9, DE = 5. Length of BC?", choices: [], answer: "20" },
+      { prompt: "Circle x² + y² + 6x + 14y = 6. Center coordinates?", choices: ["A) (3, 7)", "B) (6, 14)", "C) (-3, -7)", "D) (-7, -3)"], answer: "C" },
+      { type: "spr", prompt: "Circle radius 9 m, arc length kπ m, central angle 140°. Value of k?", choices: [], answer: "7" }
+    ];
+
+    const DEFAULT_VARIANTS = {
+      variant_1: {
+        verbal1: VERSION_A_VERBAL1,
+        verbal2: VERSION_C_VERBAL2,
+        math1: VERSION_A_MATH1,
+        math2: VERSION_C_MATH2
+      },
+      variant_2: {
+        verbal1: VERSION_A_VERBAL1,
+        verbal2: VERSION_D_VERBAL2,
+        math1: VERSION_A_MATH1,
+        math2: VERSION_D_MATH2
+      }
     };
+    const DEFAULT_TEST = DEFAULT_VARIANTS.variant_1;
 
     // ==================== 2. STATE ====================
     let db = null;
@@ -496,8 +563,8 @@
     let alertsList = [];
     let latestAlertIdSeen = null;
     let draftVariants = {
-      variant_1: JSON.parse(JSON.stringify(DEFAULT_TEST)),
-      variant_2: JSON.parse(JSON.stringify(DEFAULT_TEST))
+      variant_1: JSON.parse(JSON.stringify(DEFAULT_VARIANTS.variant_1)),
+      variant_2: JSON.parse(JSON.stringify(DEFAULT_VARIANTS.variant_2))
     };
     let currentEditVariant = "variant_1";
     let currentEditMod = "verbal1";
@@ -573,9 +640,9 @@
         (err) => console.error("Alerts listener error:", err)
       );
 
-      // 3. Active Published SAT Test Variants (Variants 1 - 4)
+      // 3. Active Published SAT Test Variants (v2 keys match Student Portal)
       VARIANT_IDS.forEach((vId) => {
-        const varRef = doc(db, "artifacts", appId, "public", "data", "sat_config", vId);
+        const varRef = doc(db, "artifacts", appId, "public", "data", "sat_config", `${vId}_v2`);
         onSnapshot(
           varRef,
           (snap) => {
@@ -967,29 +1034,37 @@
 
       container.innerHTML = "";
       qs.forEach((q, idx) => {
+        const isSpr = q.type === "spr" || !q.choices || q.choices.length === 0;
         const card = document.createElement("div");
         card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3";
         card.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slate-700 uppercase">Question ${idx + 1}</span>
+            <span class="text-xs font-extrabold text-slate-700 uppercase">Question ${idx + 1} ${isSpr ? '<span class="ml-1 px-2 py-0.5 rounded bg-blue-100 text-blue-700">Grid-In</span>' : ''}</span>
             <button data-del-idx="${idx}" class="text-xs font-semibold text-red-600 hover:text-red-800">Delete</button>
           </div>
           <textarea data-field="prompt" rows="3" class="w-full p-3 rounded-lg border border-slate-300 text-sm bg-white" placeholder="Enter passage and question prompt...">${escapeHtml(q.prompt)}</textarea>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input data-choice="0" type="text" value="${escapeAttr(q.choices[0] || "")}" class="p-2.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Choice A" />
-            <input data-choice="1" type="text" value="${escapeAttr(q.choices[1] || "")}" class="p-2.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Choice B" />
-            <input data-choice="2" type="text" value="${escapeAttr(q.choices[2] || "")}" class="p-2.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Choice C" />
-            <input data-choice="3" type="text" value="${escapeAttr(q.choices[3] || "")}" class="p-2.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Choice D" />
-          </div>
-          <div class="flex items-center gap-3">
-            <label class="text-xs font-bold text-slate-600">Correct Answer:</label>
-            <select data-field="answer" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
-              <option value="A" ${q.answer === "A" ? "selected" : ""}>A</option>
-              <option value="B" ${q.answer === "B" ? "selected" : ""}>B</option>
-              <option value="C" ${q.answer === "C" ? "selected" : ""}>C</option>
-              <option value="D" ${q.answer === "D" ? "selected" : ""}>D</option>
-            </select>
-          </div>
+          ${isSpr ? `
+            <div class="flex items-center gap-3">
+              <label class="text-xs font-bold text-slate-600">Correct Grid-In Answer(s):</label>
+              <input data-field="answer" type="text" value="${escapeAttr(q.answer || "")}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold bg-white" placeholder="e.g., 27 or 6/25, 0.24" />
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input data-choice="0" type="text" value="${escapeAttr(q.choices[0] || "")}" class="p-2.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Choice A" />
+              <input data-choice="1" type="text" value="${escapeAttr(q.choices[1] || "")}" class="p-2.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Choice B" />
+              <input data-choice="2" type="text" value="${escapeAttr(q.choices[2] || "")}" class="p-2.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Choice C" />
+              <input data-choice="3" type="text" value="${escapeAttr(q.choices[3] || "")}" class="p-2.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Choice D" />
+            </div>
+            <div class="flex items-center gap-3">
+              <label class="text-xs font-bold text-slate-600">Correct Answer:</label>
+              <select data-field="answer" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                <option value="A" ${q.answer === "A" ? "selected" : ""}>A</option>
+                <option value="B" ${q.answer === "B" ? "selected" : ""}>B</option>
+                <option value="C" ${q.answer === "C" ? "selected" : ""}>C</option>
+                <option value="D" ${q.answer === "D" ? "selected" : ""}>D</option>
+              </select>
+            </div>
+          `}
         `;
 
         card.querySelector("[data-del-idx]").addEventListener("click", () => {
@@ -1004,7 +1079,8 @@
             getCurrentDraftTest()[currentEditMod][idx].choices[Number(inp.dataset.choice)] = e.target.value;
           });
         });
-        card.querySelector('[data-field="answer"]').addEventListener("change", (e) => {
+        const ansEl = card.querySelector('[data-field="answer"]');
+        ansEl.addEventListener(isSpr ? "input" : "change", (e) => {
           getCurrentDraftTest()[currentEditMod][idx].answer = e.target.value;
         });
 
@@ -1022,9 +1098,9 @@
     });
 
     document.getElementById("reset-sample-test-btn").addEventListener("click", () => {
-      draftVariants[currentEditVariant] = JSON.parse(JSON.stringify(DEFAULT_TEST));
+      draftVariants[currentEditVariant] = JSON.parse(JSON.stringify(DEFAULT_VARIANTS[currentEditVariant]));
       renderQuestionEditor();
-      showToast(`Sample SAT restored for ${VARIANT_LABELS[currentEditVariant]}. Click Publish to save.`, "info");
+      showToast(`Embedded PDF test restored for ${VARIANT_LABELS[currentEditVariant]}. Click Publish to save.`, "info");
     });
 
     document.getElementById("publish-test-btn").addEventListener("click", async () => {
@@ -1033,7 +1109,7 @@
         return;
       }
       try {
-        await setDoc(doc(db, "artifacts", appId, "public", "data", "sat_config", currentEditVariant), {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "sat_config", `${currentEditVariant}_v2`), {
           testData: JSON.stringify(getCurrentDraftTest()),
           updatedAt: Date.now()
         });
