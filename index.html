@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High Score SAT Mock Exam — Student Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Oswald Fonts (Oswald for High Score Emblem) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet" />
+  <!-- Official Desmos Graphing Calculator API -->
+  <script src="https://www.desmos.com/api/v1.11/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .emblem-font {
+      font-family: 'Oswald', 'Inter', sans-serif;
+    }
+    /* Prevent text selection during active exam */
+    .exam-no-select {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    #desmos-wrapper {
+      transition: height 0.25s ease, opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[90] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Confirm Action</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN VIOLATION BLOCKING MODAL ==================== -->
+  <div id="violation-modal" class="fixed inset-0 z-[95] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 border-2 border-red-500 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h2 class="text-2xl font-extrabold text-red-600 mb-2">Fullscreen Required — Proctor Notified</h2>
+      <p id="violation-reason-text" class="text-sm text-slate-600 mb-4">
+        You exited fullscreen mode or switched away from the exam window. This event has been logged and sent to the Admin Proctor Console.
+      </p>
+      <div class="bg-red-50 border border-red-200 rounded-xl p-3 mb-6 text-xs text-red-800 font-medium">
+        Your answers are safely preserved, and your module timer is still running. Return to fullscreen immediately to continue your test.
+      </div>
+      <button id="return-fullscreen-btn" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-lg transition">
+        Return to Fullscreen & Continue Test
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PAUSE / LOCK OVERLAY ==================== -->
+  <div id="control-overlay" class="fixed inset-0 z-[98] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center border border-slate-200">
+      <div id="control-overlay-icon" class="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
+        </svg>
+      </div>
+      <h2 id="control-overlay-title" class="text-2xl font-extrabold text-slate-900 mb-2">Exam Paused by Proctor</h2>
+      <p id="control-overlay-msg" class="text-sm text-slate-600">
+        Please wait. Your timer is paused and your answers are saved. Testing will resume as soon as the proctor reopens the session.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 1: STUDENT LANDING SCREEN ==================== -->
+  <div id="view-landing" class="flex-1 flex flex-col">
+    <header class="bg-[#1e293b] text-white px-6 py-4 shadow-md">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#c8232c] flex items-center justify-center font-extrabold text-white shadow">HS</div>
+          <div>
+            <h1 class="font-bold text-lg leading-tight">High Score SAT Mock Exam</h1>
+            <p class="text-xs text-slate-300">Student Examination Portal</p>
+          </div>
+        </div>
+        <span id="connection-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 border border-slate-700 text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          Connecting...
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-6">
+      <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <!-- Student Start Card -->
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-8 flex flex-col justify-between">
+          <div>
+            <!-- High Score Educational Center Red Emblem -->
+            <div class="text-center pb-5 mb-5 border-b border-slate-200">
+              <div class="emblem-font text-4xl font-bold tracking-wide text-[#c8232c] leading-none uppercase">HIGH SCORE</div>
+              <div class="emblem-font text-sm font-bold tracking-[0.22em] text-[#c8232c] mt-1 uppercase">EDUCATIONAL CENTER</div>
+            </div>
+
+            <h2 class="text-2xl font-extrabold text-slate-900 text-center mb-1.5">Candidate Registration</h2>
+            <p class="text-sm text-slate-600 text-center mb-6">
+              Enter your full legal name and select your assigned test variant.
+            </p>
+
+            <label for="student-name-input" class="block text-xs font-bold text-slate-800 mb-1.5">Full Name</label>
+            <input
+              id="student-name-input"
+              type="text"
+              placeholder="e.g. John Doe"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#c8232c]/30 focus:border-[#c8232c] text-sm mb-4"
+            />
+            <p id="student-name-error" class="text-xs text-red-600 font-medium -mt-2 mb-3 hidden">Please enter your full name to begin.</p>
+
+            <label for="student-variant-select" class="block text-xs font-bold text-slate-800 mb-1.5">SAT Test Variant</label>
+            <select
+              id="student-variant-select"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#c8232c]/30 focus:border-[#c8232c] text-sm font-medium text-slate-800 mb-5"
+            >
+              <option value="variant_1">SAT Variant 1</option>
+              <option value="variant_2">SAT Variant 2</option>
+            </select>
+          </div>
+
+          <div>
+            <button id="start-exam-btn" class="w-full py-3.5 rounded-xl bg-[#c8232c] hover:bg-[#a91c24] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              Proceed to Exam
+            </button>
+            <p class="text-[11px] text-slate-400 text-center mt-3">
+              Launches in fullscreen mode. Safe for Windows Chrome & macOS Safari.
+            </p>
+          </div>
+        </div>
+
+        <!-- Exam Rules Card -->
+        <div class="bg-slate-900 text-white rounded-2xl shadow-xl p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold mb-4 text-blue-300">Exam Structure & Rules</h3>
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-slate-800 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div><strong class="text-white">Reading & Writing — Module 1:</strong> 32 minutes</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-slate-800 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div><strong class="text-white">Reading & Writing — Module 2:</strong> 32 minutes</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">&#9749;</span>
+                <div><strong class="text-amber-300">Intermission Break:</strong> 15 minutes (continue early anytime)</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-slate-800 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div><strong class="text-white">Math — Module 1:</strong> 35 minutes (Desmos Included)</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-slate-800 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div><strong class="text-white">Math — Module 2:</strong> 35 minutes (Desmos Included)</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-800 text-xs text-slate-400 space-y-1.5">
+            <p>&bull; When a module timer reaches <span class="text-white font-mono">00:00</span>, it automatically advances.</p>
+            <p>&bull; Copy, paste, and right-click are disabled during the exam.</p>
+            <p>&bull; Leaving fullscreen or switching tabs alerts the proctor immediately.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 2: STUDENT EXAM SCREEN ==================== -->
+  <div id="view-exam" class="hidden flex-1 flex flex-col exam-no-select">
+    <header class="bg-[#1e293b] text-white px-4 sm:px-6 py-3 shadow-md sticky top-0 z-40">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="exam-module-title" class="font-bold text-sm sm:text-base leading-tight">Reading & Writing — Module 1</h2>
+          <p id="exam-student-label" class="text-xs text-slate-300">Student: —</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="exam-warning-badge" class="hidden px-2.5 py-1 rounded-full bg-red-500/20 border border-red-400 text-red-200 text-xs font-bold">
+            Warnings: 0
+          </span>
+          <div class="bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
+            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="exam-timer" class="font-mono font-extrabold text-base sm:text-lg tracking-wider">32:00</span>
+          </div>
+          <button id="finish-module-btn" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
+            Finish Module &rarr;
+          </button>
+        </div>
+      </div>
+      <div class="max-w-5xl mx-auto mt-2.5 h-1.5 bg-slate-700 rounded-full overflow-hidden">
+        <div id="exam-progress-bar" class="h-full bg-blue-400 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+      <!-- Desmos Graphing Calculator (Shown ABOVE Math Section) -->
+      <section id="desmos-section" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="font-bold text-xs sm:text-sm text-slate-800">Desmos Graphing Calculator</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex bg-slate-200/80 p-0.5 rounded-lg text-xs font-semibold">
+              <button data-desmos-size="240px" class="desmos-size-btn px-2.5 py-1 rounded-md text-slate-700 transition">Compact</button>
+              <button data-desmos-size="340px" class="desmos-size-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">Medium</button>
+              <button data-desmos-size="460px" class="desmos-size-btn px-2.5 py-1 rounded-md text-slate-700 transition">Large</button>
+            </div>
+            <button id="toggle-desmos-btn" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+              Hide Calculator
+            </button>
+          </div>
+        </div>
+        <div id="desmos-wrapper" style="height: 340px;" class="w-full">
+          <div id="desmos-calculator" class="w-full h-full"></div>
+        </div>
+      </section>
+
+      <!-- Question Card -->
+      <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span id="question-number-badge" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Question 1</span>
+            <span id="question-count-text" class="text-xs font-semibold text-slate-500">of 4</span>
+          </div>
+          <button id="flag-question-btn" class="px-3 py-1.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+            </svg>
+            <span id="flag-btn-label">Flag for Review</span>
+          </button>
+        </div>
+
+        <div id="question-prompt" class="text-base sm:text-lg text-slate-900 leading-relaxed whitespace-pre-line mb-6 font-medium"></div>
+
+        <div id="choices-container" class="space-y-3"></div>
+      </section>
+
+      <!-- Bottom Question Navigator -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
+        <button id="prev-q-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 text-sm font-bold transition">
+          &larr; Previous
+        </button>
+
+        <div id="question-pills" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+
+        <button id="next-q-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
+          Next &rarr;
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 3: 15-MINUTE BREAK SCREEN ==================== -->
+  <div id="view-break" class="hidden flex-1 flex items-center justify-center p-6 bg-slate-900">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-8 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
+        Section 1 Complete — Intermission
+      </span>
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-2">15-Minute Break</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        You have completed Reading & Writing Modules 1 and 2. Take a short rest before Math Module 1 begins. Proctoring alerts are paused during your break.
+      </p>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-6 mb-6 shadow-inner">
+        <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-1">Break Time Remaining</div>
+        <div id="break-timer" class="font-mono text-5xl font-extrabold tracking-wider text-amber-400">15:00</div>
+      </div>
+
+      <button id="continue-to-math-btn" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg transition">
+        Continue to Math Module 1 Now &rarr;
+      </button>
+      <p class="text-xs text-slate-400 mt-3">
+        You do not need to wait for the timer to finish. Math Module 1 will also start automatically when the timer reaches 00:00.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 4: STUDENT COMPLETION SCREEN (SCORES HIDDEN) ==================== -->
+  <div id="view-complete" class="hidden flex-1 flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-8 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      </div>
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Test Submitted Successfully</h2>
+      <p class="text-sm text-slate-600 mb-4">
+        Thank you, <span id="complete-student-name" class="font-bold text-slate-900"></span>. All four modules of your SAT Mock Test have been completed and securely sent to your proctor/admin.
+      </p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-xs text-slate-600 leading-relaxed">
+        Your official score report is being reviewed by the proctor and will be shared with you by your instructor. You may now safely close this window or return to the home screen.
+      </div>
+
+      <button id="return-home-btn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+        Return to Portal Home
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== STUDENT PORTAL LOGIC & FIREBASE SYNC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      updateDoc,
+      addDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Connected to your live Firebase project (SAT Full Mock Test 2026)
+    const EXTERNAL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDSbN7aH_ofG7iWNsrAD_g_7bdQG44KjEM",
+      authDomain: "sat-full-mock-test-2026.firebaseapp.com",
+      projectId: "sat-full-mock-test-2026",
+      storageBucket: "sat-full-mock-test-2026.firebasestorage.app",
+      messagingSenderId: "1080743738849",
+      appId: "1:1080743738849:web:3f4eeb41c803edfcb926a0",
+      measurementId: "G-B97ETYXRGK"
+    };
+
+    // ==================== 1. MODULE DEFINITIONS & DEFAULT SAT TEST ====================
+    const MODULES = [
+      { id: "verbal1", title: "Reading & Writing — Module 1", short: "Verbal Mod 1", section: "verbal", durationSec: 32 * 60 },
+      { id: "verbal2", title: "Reading & Writing — Module 2", short: "Verbal Mod 2", section: "verbal", durationSec: 32 * 60 },
+      { id: "math1",   title: "Math — Module 1",              short: "Math Mod 1",   section: "math",   durationSec: 35 * 60 },
+      { id: "math2",   title: "Math — Module 2",              short: "Math Mod 2",   section: "math",   durationSec: 35 * 60 }
+    ];
+
+    const DEFAULT_TEST = {
+      verbal1: [
+        {
+          prompt: "Although the chemist's initial hypothesis was met with skepticism, subsequent trials yielded _______ results that confirmed her predictions.",
+          choices: ["A) ambiguous", "B) corroborating", "C) negligible", "D) erratic"],
+          answer: "B"
+        },
+        {
+          prompt: "In 1928, Alexander Fleming noticed that a mold contaminating a Petri dish had killed the surrounding bacteria. This accidental observation led directly to the development of penicillin.\n\nWhich choice best states the main purpose of the text?",
+          choices: [
+            "A) To explain how a chance discovery led to a major medical breakthrough",
+            "B) To criticize poor laboratory hygiene in the early twentieth century",
+            "C) To compare penicillin with other modern antibiotics",
+            "D) To argue that planned experiments are rarely successful"
+          ],
+          answer: "A"
+        },
+        {
+          prompt: "Urban planners have found that planting native street trees not only reduces summer pavement temperatures _______ improves stormwater absorption during heavy rains.",
+          choices: ["A) and also", "B) but also", "C) yet also", "D) or also"],
+          answer: "B"
+        },
+        {
+          prompt: "The museum's new exhibit features ceramics from three distinct dynasties; _______, each gallery is organized chronologically to highlight stylistic shifts.",
+          choices: ["A) however", "B) nevertheless", "C) accordingly", "D) instead"],
+          answer: "C"
+        }
+      ],
+      verbal2: [
+        {
+          prompt: "Because the manuscript was written in a dialect that had fallen out of use centuries ago, historians found several passages _______ and debated their exact meaning.",
+          choices: ["A) transparent", "B) enigmatic", "C) redundant", "D) trivial"],
+          answer: "B"
+        },
+        {
+          prompt: "Researchers studying honeybee navigation observed that bees adjust their waggle dance angle as the sun moves across the sky. This suggests that bees possess an internal clock.\n\nWhich finding, if true, would most directly support the researchers' conclusion?",
+          choices: [
+            "A) Bees kept in a dark room for several hours still shift their dance angle to match the sun's current position.",
+            "B) Bees prefer flowers that bloom in the early morning.",
+            "C) Bees travel shorter distances on windy days.",
+            "D) Bees rely exclusively on scent to locate nectar."
+          ],
+          answer: "A"
+        },
+        {
+          prompt: "The committee reviewed all twelve proposals carefully, _______ only two met the strict sustainability guidelines.",
+          choices: ["A) finding that", "B) they found that", "C) found that", "D) to have found"],
+          answer: "A"
+        },
+        {
+          prompt: "While early silent films relied heavily on exaggerated gestures to convey emotion, the introduction of synchronized sound allowed actors to adopt a more _______ style of performance.",
+          choices: ["A) bombastic", "B) understated", "C) mechanical", "D) chaotic"],
+          answer: "B"
+        }
+      ],
+      math1: [
+        {
+          prompt: "If 3x + 7 = 22, what is the value of 6x - 5?",
+          choices: ["A) 15", "B) 20", "C) 25", "D) 30"],
+          answer: "C"
+        },
+        {
+          prompt: "A line in the xy-plane passes through the points (2, 5) and (6, 17). What is the slope of the line?",
+          choices: ["A) 2", "B) 3", "C) 4", "D) 6"],
+          answer: "B"
+        },
+        {
+          prompt: "The function f is defined by f(x) = x² - 4x + 7. What is the minimum value of f(x)?",
+          choices: ["A) 2", "B) 3", "C) 4", "D) 7"],
+          answer: "B"
+        },
+        {
+          prompt: "A store discounts a $120 jacket by 25%. What is the sale price of the jacket before tax?",
+          choices: ["A) $85", "B) $90", "C) $95", "D) $100"],
+          answer: "B"
+        }
+      ],
+      math2: [
+        {
+          prompt: "What is the positive solution to the equation x² - 5x - 14 = 0?",
+          choices: ["A) 2", "B) 5", "C) 7", "D) 14"],
+          answer: "C"
+        },
+        {
+          prompt: "In the xy-plane, the system of equations y = 2x + 1 and y = -x + 10 intersects at the point (a, b). What is the value of a + b?",
+          choices: ["A) 7", "B) 10", "C) 12", "D) 13"],
+          answer: "B"
+        },
+        {
+          prompt: "A circle in the xy-plane has the equation (x - 3)² + (y + 2)² = 25. What is the radius of the circle?",
+          choices: ["A) 3", "B) 5", "C) 10", "D) 25"],
+          answer: "B"
+        },
+        {
+          prompt: "If 2^(x + 1) = 32, what is the value of x?",
+          choices: ["A) 3", "B) 4", "C) 5", "D) 6"],
+          answer: "B"
+        }
+      ]
+    };
+
+    // ==================== 2. STATE ====================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "sat-mock-default";
+
+    const VARIANT_IDS = ["variant_1", "variant_2"];
+    const VARIANT_LABELS = {
+      variant_1: "Variant 1",
+      variant_2: "Variant 2"
+    };
+
+    let allVariants = {
+      variant_1: JSON.parse(JSON.stringify(DEFAULT_TEST)),
+      variant_2: JSON.parse(JSON.stringify(DEFAULT_TEST))
+    };
+    let selectedVariantId = "variant_1";
+    let activeTest = allVariants.variant_1;
+    let examControlState = "open"; // "open" | "paused" | "ended"
+
+    let examActive = false;
+    let onBreak = false;
+    let studentDocId = null;
+    let studentName = "";
+    let startedAt = 0;
+    let currentModIdx = 0;
+    let currentQIdx = 0;
+    let answers = { verbal1: {}, verbal2: {}, math1: {}, math2: {} };
+    let flagged = { verbal1: {}, verbal2: {}, math1: {}, math2: {} };
+    let warningCount = 0;
+    let timerInterval = null;
+    let secondsRemaining = 0;
+    let breakTimerInterval = null;
+    let breakSecondsRemaining = 15 * 60;
+    let lastViolationTime = 0;
+
+    let desmosInstance = null;
+    let desmosVisible = true;
+
+    // ==================== 3. CLOUD SYNC INITIALIZATION ====================
+    async function initCloudSync() {
+      const badge = document.getElementById("connection-badge");
+      try {
+        const config = typeof __firebase_config !== "undefined"
+          ? JSON.parse(__firebase_config)
+          : EXTERNAL_FIREBASE_CONFIG;
+
+        if (!config) {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Local Mode`;
+          return;
+        }
+
+        const app = initializeApp(config);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync Connected`;
+        subscribeToRemoteConfig();
+      } catch (err) {
+        console.error("Cloud sync error:", err);
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span> Sync Offline`;
+      }
+    }
+
+    function subscribeToRemoteConfig() {
+      if (!db || !currentUser) return;
+
+      // 1. Load all 4 published SAT test variants from Admin Console
+      const variantLoadedFromDoc = {};
+      VARIANT_IDS.forEach((vId) => {
+        const varRef = doc(db, "artifacts", appId, "public", "data", "sat_config", vId);
+        onSnapshot(
+          varRef,
+          (snap) => {
+            if (snap.exists() && snap.data().testData) {
+              try {
+                const parsed = JSON.parse(snap.data().testData);
+                if (parsed.verbal1 && parsed.verbal2 && parsed.math1 && parsed.math2) {
+                  variantLoadedFromDoc[vId] = true;
+                  allVariants[vId] = parsed;
+                  if (selectedVariantId === vId) {
+                    activeTest = parsed;
+                    if (examActive && !onBreak) renderQuestion();
+                  }
+                }
+              } catch (e) {
+                console.error(`Error parsing ${vId}:`, e);
+              }
+            }
+          },
+          (err) => console.error(`Variant ${vId} sync error:`, err)
+        );
+      });
+
+      // Backwards-compatible fallback for legacy single active_test document
+      const legacyRef = doc(db, "artifacts", appId, "public", "data", "sat_config", "active_test");
+      onSnapshot(
+        legacyRef,
+        (snap) => {
+          if (snap.exists() && snap.data().testData) {
+            try {
+              const parsed = JSON.parse(snap.data().testData);
+              if (parsed.verbal1 && parsed.verbal2 && parsed.math1 && parsed.math2) {
+                if (!variantLoadedFromDoc.variant_1) {
+                  allVariants.variant_1 = parsed;
+                  if (selectedVariantId === "variant_1") {
+                    activeTest = parsed;
+                    if (examActive && !onBreak) renderQuestion();
+                  }
+                }
+              }
+            } catch (e) {
+              console.error("Error parsing legacy active_test:", e);
+            }
+          }
+        },
+        (err) => console.error("Legacy test sync error:", err)
+      );
+
+      // 2. Listen to Admin Pause / Lock Controls
+      const ctrlRef = doc(db, "artifacts", appId, "public", "data", "sat_config", "exam_control");
+      onSnapshot(
+        ctrlRef,
+        (snap) => {
+          examControlState = snap.exists() && snap.data().state ? snap.data().state : "open";
+          applyExamControlState();
+        },
+        (err) => console.error("Control sync error:", err)
+      );
+    }
+
+    function applyExamControlState() {
+      const overlay = document.getElementById("control-overlay");
+      const titleEl = document.getElementById("control-overlay-title");
+      const msgEl = document.getElementById("control-overlay-msg");
+
+      if (examControlState === "paused" && examActive) {
+        titleEl.textContent = "Exam Paused by Proctor";
+        msgEl.textContent = "Please wait. Your timer is paused and your answers are saved. Testing will resume as soon as the proctor reopens the session.";
+        overlay.classList.remove("hidden");
+      } else if (examControlState === "ended" && examActive) {
+        titleEl.textContent = "Exam Session Locked";
+        msgEl.textContent = "The proctor has ended and locked this exam session. Your current answers have been submitted.";
+        overlay.classList.remove("hidden");
+        finishExam();
+      } else {
+        overlay.classList.add("hidden");
+      }
+    }
+
+    // ==================== 4. UI HELPERS ====================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-600 text-white border-emerald-500",
+        error: "bg-red-600 text-white border-red-500",
+        warning: "bg-amber-500 text-slate-950 border-amber-400"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    let confirmCallback = null;
+    function showConfirm(title, message, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("confirm-cancel-btn").addEventListener("click", () => {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      confirmCallback = null;
+    });
+    document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      if (confirmCallback) confirmCallback();
+      confirmCallback = null;
+    });
+
+    function showView(viewId) {
+      ["view-landing", "view-exam", "view-break", "view-complete"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    // ==================== 5. SCORING (SENT TO ADMIN ONLY) ====================
+    function calculateScores(ansObj, testObj) {
+      let vCorrect = 0, vTotal = 0, mCorrect = 0, mTotal = 0;
+
+      ["verbal1", "verbal2"].forEach(mod => {
+        const qs = testObj[mod] || [];
+        vTotal += qs.length;
+        qs.forEach((q, idx) => {
+          if (ansObj[mod] && ansObj[mod][idx] === q.answer) vCorrect++;
+        });
+      });
+
+      ["math1", "math2"].forEach(mod => {
+        const qs = testObj[mod] || [];
+        mTotal += qs.length;
+        qs.forEach((q, idx) => {
+          if (ansObj[mod] && ansObj[mod][idx] === q.answer) mCorrect++;
+        });
+      });
+
+      const vScaled = vTotal > 0 ? Math.round((200 + (vCorrect / vTotal) * 600) / 10) * 10 : 200;
+      const mScaled = mTotal > 0 ? Math.round((200 + (mCorrect / mTotal) * 600) / 10) * 10 : 200;
+      return {
+        vCorrect,
+        vTotal,
+        mCorrect,
+        mTotal,
+        totalCorrect: vCorrect + mCorrect,
+        totalQuestions: vTotal + mTotal,
+        estScore: vScaled + mScaled
+      };
+    }
+
+    // ==================== 6. FULLSCREEN & MACBOOK-SAFE ANTI-CHEAT ====================
+    function requestAppFullscreen() {
+      const el = document.documentElement;
+      const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+      if (fn) {
+        try {
+          const p = fn.call(el);
+          if (p && p.catch) p.catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    function isInFullscreen() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+    }
+
+    async function logViolation(reason) {
+      if (!examActive || onBreak || examControlState !== "open") return;
+      const now = Date.now();
+      if (now - lastViolationTime < 1500) return;
+      lastViolationTime = now;
+
+      warningCount++;
+      const badge = document.getElementById("exam-warning-badge");
+      badge.textContent = `Warnings: ${warningCount}`;
+      badge.classList.remove("hidden");
+
+      document.getElementById("violation-reason-text").textContent =
+        `${reason}. This event has been logged and sent to the Admin Proctor Console.`;
+      document.getElementById("violation-modal").classList.remove("hidden");
+
+      if (db && currentUser && studentDocId) {
+        try {
+          await addDoc(collection(db, "artifacts", appId, "public", "data", "sat_alerts"), {
+            studentId: studentDocId,
+            studentName,
+            variant: VARIANT_LABELS[selectedVariantId] || "Variant 1",
+            module: MODULES[currentModIdx].short,
+            reason,
+            timestamp: now
+          });
+          await updateDoc(doc(db, "artifacts", appId, "public", "data", "sat_students", studentDocId), {
+            warnings: warningCount,
+            lastAlertAt: now,
+            updatedAt: now
+          });
+        } catch (err) {
+          console.error("Failed to log violation:", err);
+        }
+      }
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (examActive && !onBreak && !isInFullscreen()) {
+        logViolation("Exited Fullscreen Mode");
+      }
+    });
+    document.addEventListener("webkitfullscreenchange", () => {
+      if (examActive && !onBreak && !isInFullscreen()) {
+        logViolation("Exited Fullscreen Mode");
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (examActive && !onBreak && document.hidden) {
+        logViolation("Switched Tab or Application");
+      }
+    });
+
+    ["copy", "paste", "cut", "contextmenu"].forEach(evt => {
+      document.addEventListener(evt, (e) => {
+        if (examActive && !onBreak) {
+          e.preventDefault();
+          showToast("Copy, paste, and right-click are disabled during the exam.", "warning");
+        }
+      });
+    });
+
+    window.addEventListener("beforeunload", (e) => {
+      if (examActive) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    document.getElementById("return-fullscreen-btn").addEventListener("click", () => {
+      requestAppFullscreen();
+      document.getElementById("violation-modal").classList.add("hidden");
+    });
+
+    // ==================== 7. EXAM FLOW ====================
+    async function syncStudentProgress(status) {
+      if (!db || !currentUser || !studentDocId) return;
+      const scores = calculateScores(answers, activeTest);
+      const moduleLabel =
+        status === "Submitted"
+          ? "Completed"
+          : status === "On Break"
+          ? "15-Min Break"
+          : MODULES[currentModIdx].short;
+      try {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "sat_students", studentDocId), {
+          fullName: studentName,
+          variant: VARIANT_LABELS[selectedVariantId] || "Variant 1",
+          status,
+          currentModule: moduleLabel,
+          warnings: warningCount,
+          vCorrect: scores.vCorrect,
+          vTotal: scores.vTotal,
+          mCorrect: scores.mCorrect,
+          mTotal: scores.mTotal,
+          totalCorrect: scores.totalCorrect,
+          totalQuestions: scores.totalQuestions,
+          estScore: scores.estScore,
+          startedAt,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.error("Failed to sync student progress:", err);
+      }
+    }
+
+    document.getElementById("start-exam-btn").addEventListener("click", async () => {
+      if (examControlState === "ended") {
+        showToast("The exam session is currently locked by the proctor.", "error");
+        return;
+      }
+      if (examControlState === "paused") {
+        showToast("The exam session is currently paused. Please wait for the proctor.", "warning");
+        return;
+      }
+
+      const nameInput = document.getElementById("student-name-input");
+      const errEl = document.getElementById("student-name-error");
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        errEl.classList.remove("hidden");
+        nameInput.focus();
+        return;
+      }
+      errEl.classList.add("hidden");
+
+      studentName = name;
+      selectedVariantId = document.getElementById("student-variant-select").value || "variant_1";
+      activeTest = allVariants[selectedVariantId] || DEFAULT_TEST;
+      startedAt = Date.now();
+      currentModIdx = 0;
+      currentQIdx = 0;
+      warningCount = 0;
+      answers = { verbal1: {}, verbal2: {}, math1: {}, math2: {} };
+      flagged = { verbal1: {}, verbal2: {}, math1: {}, math2: {} };
+      examActive = true;
+      onBreak = false;
+      studentDocId = "stu_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+
+      requestAppFullscreen();
+      showView("view-exam");
+      document.getElementById("exam-student-label").textContent =
+        `Student: ${studentName} • ${VARIANT_LABELS[selectedVariantId] || "Variant 1"}`;
+      document.getElementById("exam-warning-badge").classList.add("hidden");
+
+      await syncStudentProgress("In Progress");
+      loadModule(0);
+    });
+
+    document.getElementById("student-name-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("start-exam-btn").click();
+    });
+
+    function loadModule(modIdx) {
+      currentModIdx = modIdx;
+      currentQIdx = 0;
+      const mod = MODULES[modIdx];
+
+      document.getElementById("exam-module-title").textContent = mod.title;
+      document.getElementById("finish-module-btn").textContent =
+        modIdx === MODULES.length - 1 ? "Submit Final Exam" : "Finish Module →";
+
+      const desmosSection = document.getElementById("desmos-section");
+      if (mod.section === "math") {
+        desmosSection.classList.remove("hidden");
+        initDesmos();
+      } else {
+        desmosSection.classList.add("hidden");
+      }
+
+      startModuleTimer(mod.durationSec);
+      renderQuestion();
+      syncStudentProgress("In Progress");
+    }
+
+    function initDesmos() {
+      if (desmosInstance) return;
+      const el = document.getElementById("desmos-calculator");
+      if (typeof Desmos !== "undefined" && el) {
+        desmosInstance = Desmos.GraphingCalculator(el, {
+          expressions: true,
+          settingsMenu: false,
+          keypad: true
+        });
+      }
+    }
+
+    document.getElementById("toggle-desmos-btn").addEventListener("click", (e) => {
+      desmosVisible = !desmosVisible;
+      const wrapper = document.getElementById("desmos-wrapper");
+      wrapper.classList.toggle("hidden", !desmosVisible);
+      e.target.textContent = desmosVisible ? "Hide Calculator" : "Show Calculator";
+      if (desmosVisible && desmosInstance) {
+        setTimeout(() => desmosInstance.resize(), 100);
+      }
+    });
+
+    document.querySelectorAll(".desmos-size-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const size = btn.dataset.desmosSize;
+        const wrapper = document.getElementById("desmos-wrapper");
+        wrapper.style.height = size;
+        wrapper.classList.remove("hidden");
+        desmosVisible = true;
+        document.getElementById("toggle-desmos-btn").textContent = "Hide Calculator";
+
+        document.querySelectorAll(".desmos-size-btn").forEach(b => {
+          b.classList.remove("bg-white", "text-slate-900", "shadow-sm");
+          b.classList.add("text-slate-700");
+        });
+        btn.classList.add("bg-white", "text-slate-900", "shadow-sm");
+        btn.classList.remove("text-slate-700");
+
+        if (desmosInstance) {
+          setTimeout(() => desmosInstance.resize(), 260);
+        }
+      });
+    });
+
+    function startModuleTimer(durationSec) {
+      if (timerInterval) clearInterval(timerInterval);
+      secondsRemaining = durationSec;
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (examControlState !== "open") return;
+        secondsRemaining--;
+        updateTimerDisplay();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          showToast(`Time expired for ${MODULES[currentModIdx].short}. Advancing automatically.`, "warning");
+          advanceToNextModule();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, secondsRemaining) / 60);
+      const secs = Math.max(0, secondsRemaining) % 60;
+      const timerEl = document.getElementById("exam-timer");
+      timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      timerEl.classList.toggle("text-red-400", secondsRemaining <= 120);
+    }
+
+    function renderQuestion() {
+      const mod = MODULES[currentModIdx];
+      const questions = activeTest[mod.id] || [];
+      const q = questions[currentQIdx];
+
+      if (!q) {
+        document.getElementById("question-prompt").textContent = "No questions configured for this module.";
+        document.getElementById("choices-container").innerHTML = "";
+        return;
+      }
+
+      document.getElementById("question-number-badge").textContent = `Question ${currentQIdx + 1}`;
+      document.getElementById("question-count-text").textContent = `of ${questions.length}`;
+      document.getElementById("question-prompt").textContent = q.prompt;
+
+      const answeredCount = Object.keys(answers[mod.id]).length;
+      const pct = questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0;
+      document.getElementById("exam-progress-bar").style.width = `${pct}%`;
+
+      const isFlagged = !!flagged[mod.id][currentQIdx];
+      const flagBtn = document.getElementById("flag-question-btn");
+      document.getElementById("flag-btn-label").textContent = isFlagged ? "Flagged" : "Flag for Review";
+      flagBtn.classList.toggle("bg-amber-100", isFlagged);
+      flagBtn.classList.toggle("border-amber-400", isFlagged);
+      flagBtn.classList.toggle("text-amber-800", isFlagged);
+
+      const choicesEl = document.getElementById("choices-container");
+      choicesEl.innerHTML = "";
+      const selectedAns = answers[mod.id][currentQIdx];
+      const letters = ["A", "B", "C", "D"];
+
+      q.choices.forEach((choiceText, idx) => {
+        const letter = letters[idx];
+        const isSelected = selectedAns === letter;
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3 ${
+          isSelected
+            ? "border-blue-600 bg-blue-50 text-slate-900 font-semibold"
+            : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700"
+        }`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+            isSelected ? "bg-blue-600 text-white" : "bg-slate-200 text-slate-700"
+          }">${letter}</span>
+          <span class="text-sm sm:text-base leading-snug pt-0.5">${escapeHtml(choiceText.replace(/^[A-D]\)\s*/i, ""))}</span>
+        `;
+        btn.addEventListener("click", () => {
+          answers[mod.id][currentQIdx] = letter;
+          renderQuestion();
+          syncStudentProgress("In Progress");
+        });
+        choicesEl.appendChild(btn);
+      });
+
+      document.getElementById("prev-q-btn").disabled = currentQIdx === 0;
+      document.getElementById("next-q-btn").textContent =
+        currentQIdx === questions.length - 1 ? "Review / Finish" : "Next →";
+
+      const pillsEl = document.getElementById("question-pills");
+      pillsEl.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const pill = document.createElement("button");
+        const isCurrent = idx === currentQIdx;
+        const isAnswered = !!answers[mod.id][idx];
+        const isFlg = !!flagged[mod.id][idx];
+
+        let cls = "w-8 h-8 rounded-lg text-xs font-bold transition relative border ";
+        if (isCurrent) {
+          cls += "bg-slate-900 text-white border-slate-900 ring-2 ring-blue-400";
+        } else if (isAnswered) {
+          cls += "bg-blue-100 text-blue-800 border-blue-300";
+        } else {
+          cls += "bg-white text-slate-600 border-slate-300 hover:bg-slate-100";
+        }
+        pill.className = cls;
+        pill.textContent = idx + 1;
+        if (isFlg) {
+          const dot = document.createElement("span");
+          dot.className = "w-2 h-2 rounded-full bg-amber-500 absolute -top-0.5 -right-0.5";
+          pill.appendChild(dot);
+        }
+        pill.addEventListener("click", () => {
+          currentQIdx = idx;
+          renderQuestion();
+        });
+        pillsEl.appendChild(pill);
+      });
+    }
+
+    document.getElementById("flag-question-btn").addEventListener("click", () => {
+      const modId = MODULES[currentModIdx].id;
+      flagged[modId][currentQIdx] = !flagged[modId][currentQIdx];
+      renderQuestion();
+    });
+
+    document.getElementById("prev-q-btn").addEventListener("click", () => {
+      if (currentQIdx > 0) {
+        currentQIdx--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("next-q-btn").addEventListener("click", () => {
+      const modId = MODULES[currentModIdx].id;
+      const total = (activeTest[modId] || []).length;
+      if (currentQIdx < total - 1) {
+        currentQIdx++;
+        renderQuestion();
+      } else {
+        confirmFinishModule();
+      }
+    });
+
+    document.getElementById("finish-module-btn").addEventListener("click", confirmFinishModule);
+
+    function confirmFinishModule() {
+      const isLast = currentModIdx === MODULES.length - 1;
+      showConfirm(
+        isLast ? "Submit Final SAT Mock Test?" : `Finish ${MODULES[currentModIdx].short}?`,
+        isLast
+          ? "Once submitted, your final answers will be securely sent to your proctor."
+          : "You cannot return to this module once you advance.",
+        () => advanceToNextModule()
+      );
+    }
+
+    async function advanceToNextModule() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (currentModIdx === 1) {
+        await startBreak();
+      } else if (currentModIdx < MODULES.length - 1) {
+        await syncStudentProgress("In Progress");
+        loadModule(currentModIdx + 1);
+      } else {
+        await finishExam();
+      }
+    }
+
+    async function startBreak() {
+      onBreak = true;
+      document.getElementById("violation-modal").classList.add("hidden");
+      showView("view-break");
+      await syncStudentProgress("On Break");
+
+      if (breakTimerInterval) clearInterval(breakTimerInterval);
+      breakSecondsRemaining = 15 * 60;
+      updateBreakTimerDisplay();
+
+      breakTimerInterval = setInterval(() => {
+        breakSecondsRemaining--;
+        updateBreakTimerDisplay();
+        if (breakSecondsRemaining <= 0) {
+          clearInterval(breakTimerInterval);
+          showToast("Break time has ended. Starting Math Module 1.", "info");
+          endBreakAndStartMath();
+        }
+      }, 1000);
+    }
+
+    function updateBreakTimerDisplay() {
+      const mins = Math.floor(Math.max(0, breakSecondsRemaining) / 60);
+      const secs = Math.max(0, breakSecondsRemaining) % 60;
+      document.getElementById("break-timer").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function endBreakAndStartMath() {
+      if (breakTimerInterval) clearInterval(breakTimerInterval);
+      onBreak = false;
+      requestAppFullscreen();
+      showView("view-exam");
+      loadModule(2);
+    }
+
+    document.getElementById("continue-to-math-btn").addEventListener("click", () => {
+      endBreakAndStartMath();
+    });
+
+    async function finishExam() {
+      examActive = false;
+      onBreak = false;
+      if (timerInterval) clearInterval(timerInterval);
+      if (breakTimerInterval) clearInterval(breakTimerInterval);
+      document.getElementById("violation-modal").classList.add("hidden");
+      document.getElementById("control-overlay").classList.add("hidden");
+
+      if (isInFullscreen()) {
+        try {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (e) {}
+      }
+
+      await syncStudentProgress("Submitted");
+      document.getElementById("complete-student-name").textContent = studentName;
+      showView("view-complete");
+    }
+
+    document.getElementById("return-home-btn").addEventListener("click", () => {
+      document.getElementById("student-name-input").value = "";
+      showView("view-landing");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot Cloud Sync
+    initCloudSync();
+  </script>
+</body>
+</html>
