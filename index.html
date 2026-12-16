@@ -150,8 +150,8 @@
               id="student-variant-select"
               class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#c8232c]/30 focus:border-[#c8232c] text-sm font-medium text-slate-800 mb-5"
             >
-              <option value="variant_1">SAT Variant 1</option>
-              <option value="variant_2">SAT Variant 2</option>
+              <option value="variant_1">SAT Variant 1 (98 Questions)</option>
+              <option value="variant_2">SAT Variant 2 (98 Questions)</option>
             </select>
           </div>
 
@@ -261,7 +261,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
           <div class="flex items-center gap-2">
             <span id="question-number-badge" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Question 1</span>
-            <span id="question-count-text" class="text-xs font-semibold text-slate-500">of 4</span>
+            <span id="question-count-text" class="text-xs font-semibold text-slate-500">of 27</span>
           </div>
           <button id="flag-question-btn" class="px-3 py-1.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1.5 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -654,9 +654,9 @@
     function subscribeToRemoteConfig() {
       if (!db || !currentUser) return;
 
-      // 1. Load any Admin-edited SAT test variants (uses v2 keys so embedded PDFs are active immediately)
+      // 1. Load any Admin-edited SAT test variants (uses v3 keys so old 4-question tests in Firebase cannot overwrite your 98-question PDFs)
       VARIANT_IDS.forEach((vId) => {
-        const varRef = doc(db, "artifacts", appId, "public", "data", "sat_config", `${vId}_v2`);
+        const varRef = doc(db, "artifacts", appId, "public", "data", "sat_config", `${vId}_v3`);
         onSnapshot(
           varRef,
           (snap) => {
@@ -664,10 +664,17 @@
               try {
                 const parsed = JSON.parse(snap.data().testData);
                 if (parsed.verbal1 && parsed.verbal2 && parsed.math1 && parsed.math2) {
+                  // Safeguard: never let a 4-question legacy sample overwrite the 98-question exam
+                  const isLegacySample =
+                    parsed.verbal1.length === 4 &&
+                    parsed.verbal2.length === 4 &&
+                    parsed.math1.length === 4 &&
+                    parsed.math2.length === 4;
+                  if (isLegacySample) return;
+
                   allVariants[vId] = parsed;
-                  if (selectedVariantId === vId) {
+                  if (selectedVariantId === vId && !examActive) {
                     activeTest = parsed;
-                    if (examActive && !onBreak) renderQuestion();
                   }
                 }
               } catch (e) {
