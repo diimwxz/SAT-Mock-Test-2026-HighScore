@@ -640,9 +640,9 @@
         (err) => console.error("Alerts listener error:", err)
       );
 
-      // 3. Active Published SAT Test Variants (v2 keys match Student Portal)
+      // 3. Active Published SAT Test Variants (v3 keys match Student Portal and bypass old 4-question data)
       VARIANT_IDS.forEach((vId) => {
-        const varRef = doc(db, "artifacts", appId, "public", "data", "sat_config", `${vId}_v2`);
+        const varRef = doc(db, "artifacts", appId, "public", "data", "sat_config", `${vId}_v3`);
         onSnapshot(
           varRef,
           (snap) => {
@@ -1109,7 +1109,7 @@
         return;
       }
       try {
-        await setDoc(doc(db, "artifacts", appId, "public", "data", "sat_config", `${currentEditVariant}_v2`), {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "sat_config", `${currentEditVariant}_v3`), {
           testData: JSON.stringify(getCurrentDraftTest()),
           updatedAt: Date.now()
         });
